@@ -1,0 +1,226 @@
+[
+  {
+    "id": "SMOKE-1791104703393-1",
+    "event_id": "SMOKE-1791104703393-1",
+    "sequence": 1,
+    "device_id": "SMOKE-1791104703393",
+    "timestamp": "2026-10-04T09:05:04.434Z",
+    "received_at": "2026-10-04T09:05:03.440Z",
+    "message_type": "telemetry",
+    "accel_x_mps2": 0.12000000000000001,
+    "accel_y_mps2": 0.05,
+    "accel_z_mps2": 9.75,
+    "gyro_x_dps": 0,
+    "gyro_y_dps": 0,
+    "gyro_z_dps": 0,
+    "tilt_deg": 0.7051432213496981,
+    "vibration_mps2": 0.05578337184842752,
+    "soil_moisture_raw": 1800,
+    "soil_moisture_pct": null,
+    "rain_raw": null,
+    "rain_rate_mm_h": null,
+    "battery_voltage": null,
+    "battery_pct": null,
+    "wifi_rssi_dbm": -52,
+    "sensor_temp_c": 25,
+    "firmware_version": "3.0.0-level3-test",
+    "buffered_records": 0,
+    "score": 10,
+    "status": "aman",
+    "factors": {
+      "tilt_deg": {
+        "value": 0.7051432213496981,
+        "score": 12,
+        "weight": 0.45
+      },
+      "vibration_mps2": {
+        "value": 0.05578337184842752,
+        "score": 2,
+        "weight": 0.1
+      }
+    },
+    "tilt_slope_deg_per_min": null,
+    "tilt_delta_deg": null,
+    "sequence_gap_before": 0,
+    "data_quality": {
+      "sequence_gap": false,
+      "derived_values": {
+        "tilt": true,
+        "vibration": true
+      },
+      "calibrated": {
+        "soil": false,
+        "rain": false,
+        "battery": false
+      }
+    }
+  },
+  {
+    "id": "SMOKE-1791104703393-2",
+    "event_id": "SMOKE-1791104703393-2",
+    "sequence": 2,
+    "device_id": "SMOKE-1791104703393",
+    "timestamp": "2026-10-04T09:05:05.445Z",
+    "received_at": "2026-10-04T09:05:03.448Z",
+    "message_type": "telemetry",
+    "accel_x_mps2": 0.14,
+    "accel_y_mps2": 0.05,
+    "accel_z_mps2": 9.75,
+    "gyro_x_dps": 0,
+    "gyro_y_dps": 0,
+    "gyro_z_dps": 0,
+    "tilt_deg": 0.8226520938381092,
+    "vibration_mps2": 0.0555167325279573,
+    "soil_moisture_raw": 1800,
+    "soil_moisture_pct": null,
+    "rain_raw": null,
+    "rain_rate_mm_h": null,
+    "battery_voltage": null,
+    "battery_pct": null,
+    "wifi_rssi_dbm": -52,
+    "sensor_temp_c": 25,
+    "firmware_version": "3.0.0-level3-test",
+    "buffered_records": 0,
+    "score": 12,
+    "status": "aman",
+    "factors": {
+      "tilt_deg": {
+        "value": 0.8226520938381092,
+        "score": 14,
+        "weight": 0.45
+      },
+      "vibration_mps2": {
+        "value": 0.0555167325279573,
+        "score": 2,
+        "weight": 0.1
+      }
+    },
+    "tilt_slope_deg_per_min": null,
+    "tilt_delta_deg": null,
+    "sequence_gap_before": 0,
+    "data_quality": {
+      "sequence_gap": false,
+      "derived_values": {
+        "tilt": true,
+        "vibration": true
+      },
+      "calibrated": {
+        "soil": false,
+        "rain": false,
+        "battery": false
+      }
+    }
+  },
+  {
+    "id": "SMOKE-1791104703393-3",
+    "event_id": "SMOKE-1791104703393-3",
+    "sequence": 3,
+    "device_id": "SMOKE-1791104703393",
+    "timestamp": "2026-10-04T09:05:06.453Z",
+    "received_at": "2026-10-04T09:05:03.459Z",
+    "message_type": "telemetry",
+    "accel_x_mps2": 0.16,
+    "accel_y_mps2": 0.05,
+    "accel_z_mps2": 9.75,
+    "gyro_x_dps": 0,
+    "gyro_y_dps": 0,
+    "gyro_z_dps": 0,
+    "tilt_deg": 0.940154045692005,
+    "vibration_mps2": 0.05520908083323306,
+    "soil_moisture_raw": 1800,
+    "soil_moisture_pct": null,
+    "rain_raw": null,
+    "rain_rate_mm_h": null,
+    "battery_voltage": null,
+    "battery_pct": null,
+    "wifi_rssi_dbm": -52,
+    "sensor_temp_c": 25,
+    "firmware_version": "3.0.0-level3-test",
+    "buffered_records": 0,
+    "score": 13,
+    "status": "aman",
+    "factors": {
+      "tilt_deg": {
+        "value": 0.940154045692005,
+        "score": 16,
+        "weight": 0.45
+      },
+      "vibration_mps2": {
+        "value": 0.05520908083323306,
+        "score": 2,
+        "weight": 0.1
+      }
+    },
+    "tilt_slope_deg_per_min": 6.98397694925132,
+    "tilt_delta_deg": 0.2350108243423069,
+    "sequence_gap_before": 0,
+    "data_quality": {
+      "sequence_gap": false,
+      "derived_values": {
+        "tilt": true,
+        "vibration": true
+      },
+      "calibrated": {
+        "soil": false,
+        "rain": false,
+        "battery": false
+      }
+    }
+  },
+  {
+    "id": "SMOKE-1791104703393-5",
+    "event_id": "SMOKE-1791104703393-5",
+    "sequence": 5,
+    "device_id": "SMOKE-1791104703393",
+    "timestamp": "2026-10-04T09:05:08.484Z",
+    "received_at": "2026-10-04T09:05:03.486Z",
+    "message_type": "telemetry",
+    "accel_x_mps2": 0.1,
+    "accel_y_mps2": 0.1,
+    "accel_z_mps2": 9.8,
+    "gyro_x_dps": null,
+    "gyro_y_dps": null,
+    "gyro_z_dps": null,
+    "tilt_deg": 0.5846305207051778,
+    "vibration_mps2": 0.005629644955325475,
+    "soil_moisture_raw": null,
+    "soil_moisture_pct": null,
+    "rain_raw": null,
+    "rain_rate_mm_h": null,
+    "battery_voltage": null,
+    "battery_pct": null,
+    "wifi_rssi_dbm": null,
+    "sensor_temp_c": null,
+    "firmware_version": null,
+    "buffered_records": 0,
+    "score": 8,
+    "status": "aman",
+    "factors": {
+      "tilt_deg": {
+        "value": 0.5846305207051778,
+        "score": 10,
+        "weight": 0.45
+      },
+      "vibration_mps2": {
+        "value": 0.005629644955325475,
+        "score": 0,
+        "weight": 0.1
+      }
+    },
+    "tilt_slope_deg_per_min": -1.7853733428817813,
+    "tilt_delta_deg": -0.12051270064452024,
+    "sequence_gap_before": 1,
+    "data_quality": {
+      "sequence_gap": true,
+      "derived_values": {
+        "tilt": true,
+        "vibration": true
+      },
+      "calibrated": {
+        "soil": false,
+        "rain": false,
+        "battery": false
+      }
+    }
+  }
+]
