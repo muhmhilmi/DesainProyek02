@@ -2,6 +2,36 @@
 
 STRATA adalah prototype *Landslide Early Warning System* untuk mengalirkan telemetri sensor fisik dari ESP32, memproses indikator risiko di backend, menampilkan pembacaan terkini secara real-time, dan menyimpan riwayat ke MongoDB Atlas.
 
+## Jalankan dengan Docker
+
+Buka Docker Desktop dalam mode Linux containers dan gunakan Docker Compose 2.24 atau lebih baru. Dari folder proyek, salin konfigurasi contoh jika belum memiliki `.env`.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up --build -d --wait
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:3001/api/health
+```
+
+Buka dashboard di http://127.0.0.1:3001. Nginx menyajikan build React dan meneruskan `/api`, termasuk stream SSE, ke backend Node.js melalui jaringan internal Compose. Jika port 3001 sudah dipakai backend npm, hentikan proses lama atau atur `STRATA_HOST_PORT` di `.env`.
+
+- **Demo lokal.** Gunakan `NODE_ENV=development` dengan `MONGODB_URI` kosong. Penyimpanan JSON memakai folder `data/` yang sama dengan mode npm, sehingga riwayat tetap tersedia setelah container dibuat ulang. Jalankan satu backend pada satu waktu saat memakai folder tersebut.
+- **MongoDB Atlas.** Isi `MONGODB_URI`, `MONGODB_DB_NAME`, `LEWS_API_KEY`, dan `STRATA_OPERATOR_KEY` di `.env`. Untuk deployment, gunakan `NODE_ENV=production` dan pastikan Atlas mengizinkan IP publik jaringan host Docker. Gunakan HTTPS untuk akses publik. Compose mengirim konfigurasi ke backend saat startup. Build dashboard memakai `/api` pada origin yang sama.
+- **ESP32 di jaringan lokal.** Atur `STRATA_BIND_IP` di `.env` ke alamat IPv4 LAN komputer, misalnya 192.168.1.100, lalu jalankan kembali `docker compose up -d --wait`. Buka dashboard dengan alamat LAN tersebut. Arahkan URL telemetri dan heartbeat ESP32 ke alamat dan port yang sama, izinkan koneksi di firewall, dan cocokkan `API_KEY` di firmware dengan `LEWS_API_KEY`. Isi `STRATA_OPERATOR_KEY` sebelum membuka akses LAN. Firmware tetap di-flash ke ESP32 lewat alur Arduino yang biasa.
+
+```powershell
+docker compose logs -f
+docker compose down
+```
+
+Untuk menguji alur lengkap melalui Nginx, jalankan perintah berikut pada instance demo atau database tes. Smoke test menulis telemetri, konfigurasi, dan audit uji.
+
+```powershell
+docker compose exec -e API_BASE=http://web:8080 api npm run smoke-test
+```
+
+Skrip `migrate:json` dan `migrate:supabase` juga tersedia lewat `docker compose exec api npm run <nama-skrip>`. Isi variabel migrasi yang diperlukan dan jalankan kembali `docker compose up -d --wait` agar container membaca perubahan `.env`.
+
 ## Arsitektur komunikasi
 
 ```text
