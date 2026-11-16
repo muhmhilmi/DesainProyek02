@@ -16,6 +16,7 @@ const STATUS = {
   waspada: { label: 'Waspada', fg: '#966600', bg: '#fff7dd', line: '#f0d99a' },
   siaga: { label: 'Siaga', fg: '#b35a00', bg: '#fff0e3', line: '#f2c49d' },
   awas: { label: 'Awas', fg: '#b42333', bg: '#ffedef', line: '#f0c1c8' },
+  belum_terkalibrasi: { label: 'Belum terkalibrasi', fg: '#667585', bg: '#f1f4f7', line: '#dbe2e8' },
   belum_ada_data: { label: 'Menunggu data', fg: '#667585', bg: '#f1f4f7', line: '#dbe2e8' },
 };
 
@@ -28,7 +29,12 @@ const relative = ts => {
   if (seconds < 3600) return `${Math.round(seconds / 60)} mnt`;
   return `${Math.round(seconds / 3600)} jam`;
 };
-const num = (v, digits = 1) => Number.isFinite(Number(v)) ? Number(v).toFixed(digits) : '—';
+const num = (v, digits = 1) => typeof v === 'number' && Number.isFinite(v) ? v.toFixed(digits) : '—';
+const metricStatus = (value, score, rawValue) => {
+  if (value == null) return rawValue != null ? 'belum_terkalibrasi' : 'belum_ada_data';
+  if (score == null) return 'belum_ada_data';
+  return score > 75 ? 'siaga' : score > 50 ? 'waspada' : 'aman';
+};
 
 function StatusPill({ status, online }) {
   const c = online === false ? { label: 'Offline', fg: '#b42333', bg: '#ffedef', line: '#f0c1c8' } : (STATUS[status] || STATUS.belum_ada_data);
@@ -39,8 +45,8 @@ function Empty({ title = 'Menunggu telemetri aktual', copy = 'Belum ada data per
   return <div className="empty-state"><div className="empty-mark"><Radio size={21} /></div><h3>{title}</h3><p>{copy}</p></div>;
 }
 
-function MetricCard({ icon: Icon, label, value, unit, status = 'aman', sub, series = [], onClick }) {
-  const c = STATUS[status] || STATUS.aman;
+function MetricCard({ icon: Icon, label, value, unit, status = 'belum_ada_data', sub, series = [], onClick }) {
+  const c = STATUS[status] || STATUS.belum_ada_data;
   return <article className={`metric-card ${onClick ? 'interactive' : ''}`} onClick={onClick}>
     <div className="metric-head"><span className="metric-icon"><Icon size={17} /></span><span className="metric-label">{label}</span><span className="metric-state" style={{ color: c.fg, background: c.bg }}>{c.label}</span></div>
     <div className="metric-number">{value}<small>{unit}</small></div>
@@ -176,15 +182,17 @@ function App() {
     t: new Date(eventTs(r)).getTime(),
     tilt: r.tilt_deg,
     moisture: r.soil_moisture_pct,
+    moistureRaw: r.soil_moisture_raw,
     vibration: r.vibration_mps2,
     rain: r.rain_rate_mm_h,
+    rainRaw: r.rain_raw,
   })), [data]);
 
   const chartConfig = {
     tilt: { label: 'Kemiringan', unit: '°', key: 'tilt', icon: Mountain, digits: 2 },
-    moisture: { label: 'Kelembapan tanah', unit: '%', key: 'moisture', icon: Droplets, digits: 1 },
+    moisture: { label: 'Kelembapan tanah', unit: latest?.soil_moisture_pct != null ? '%' : 'ADC', key: latest?.soil_moisture_pct != null ? 'moisture' : 'moistureRaw', icon: Droplets, digits: latest?.soil_moisture_pct != null ? 1 : 0 },
     vibration: { label: 'Perubahan percepatan', unit: 'm/s²', key: 'vibration', icon: Waves, digits: 3 },
-    rain: { label: 'Hujan', unit: 'mm/j', key: 'rain', icon: CloudRain, digits: 1 },
+    rain: { label: 'Hujan', unit: latest?.rain_rate_mm_h != null ? 'mm/j' : 'ADC', key: latest?.rain_rate_mm_h != null ? 'rain' : 'rainRaw', icon: CloudRain, digits: latest?.rain_rate_mm_h != null ? 1 : 0 },
   };
   const activeChart = chartConfig[selectedMetric];
   const chartData = chart.filter(x => x[activeChart.key] != null);
@@ -200,7 +208,7 @@ function App() {
   const exportCsv = () => {
     const rows = data?.readings || [];
     if (!rows.length) return;
-    const headers = ['recorded_at', 'device_id', 'sequence', 'tilt_deg', 'soil_moisture_pct', 'rain_rate_mm_h', 'vibration_mps2', 'battery_pct', 'wifi_rssi_dbm', 'score', 'status'];
+    const headers = ['recorded_at', 'device_id', 'sequence', 'tilt_deg', 'soil_moisture_pct', 'soil_moisture_raw', 'rain_rate_mm_h', 'rain_raw', 'vibration_mps2', 'battery_pct', 'wifi_rssi_dbm', 'score', 'status'];
     const csv = [headers.join(','), ...rows.map(r => headers.map(k => JSON.stringify(r[k] ?? '')).join(','))].join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a'); a.href = url; a.download = `STRATA-${deviceId}-telemetry.csv`; a.click(); URL.revokeObjectURL(url);
@@ -260,15 +268,15 @@ function Overview({ data, latest, risk, riskStatus, online, healthState, chart, 
     </section>
 
     <section className="kpi-grid">
-      <MetricCard icon={Mountain} label="Kemiringan" value={num(latest?.tilt_deg, 2)} unit="°" status={risk.factors?.tilt_deg?.score > 75 ? 'siaga' : risk.factors?.tilt_deg?.score > 50 ? 'waspada' : 'aman'} sub={trend != null ? `trend ${trend >= 0 ? '+' : ''}${num(trend, 3)}°/mnt` : 'trend belum tersedia'} series={chart.map(x => ({ v: x.tilt })).filter(x => x.v != null)} onClick={() => { setSelectedMetric('tilt'); }} />
-      <MetricCard icon={Droplets} label="Kelembapan tanah" value={num(latest?.soil_moisture_pct, 1)} unit="%" status={risk.factors?.soil_moisture_pct?.score > 75 ? 'siaga' : risk.factors?.soil_moisture_pct?.score > 50 ? 'waspada' : 'aman'} sub={latest?.soil_moisture_raw != null ? `raw ADC ${latest.soil_moisture_raw}` : 'kalibrasi belum tersedia'} series={chart.map(x => ({ v: x.moisture })).filter(x => x.v != null)} onClick={() => setSelectedMetric('moisture')} />
-      <MetricCard icon={CloudRain} label="Hujan" value={num(latest?.rain_rate_mm_h, 1)} unit="mm/j" status={risk.factors?.rain_rate_mm_h?.score > 75 ? 'siaga' : risk.factors?.rain_rate_mm_h?.score > 50 ? 'waspada' : 'aman'} sub={latest?.rain_rate_mm_h != null ? 'telemetri terukur' : 'belum terkalibrasi'} series={chart.map(x => ({ v: x.rain })).filter(x => x.v != null)} onClick={() => setSelectedMetric('rain')} />
-      <MetricCard icon={Waves} label="Perubahan percepatan" value={num(latest?.vibration_mps2, 3)} unit="m/s²" status={risk.factors?.vibration_mps2?.score > 75 ? 'siaga' : risk.factors?.vibration_mps2?.score > 50 ? 'waspada' : 'aman'} sub="derived dari accelerometer" series={chart.map(x => ({ v: x.vibration })).filter(x => x.v != null)} onClick={() => setSelectedMetric('vibration')} />
+      <MetricCard icon={Mountain} label="Kemiringan" value={num(latest?.tilt_deg, 2)} unit="°" status={metricStatus(latest?.tilt_deg, risk.factors?.tilt_deg?.score)} sub={latest?.tilt_deg == null ? 'Data accelerometer belum tersedia' : trend != null ? `trend ${trend >= 0 ? '+' : ''}${num(trend, 3)}°/mnt` : 'trend belum tersedia'} series={chart.map(x => ({ v: x.tilt })).filter(x => x.v != null)} onClick={() => { setSelectedMetric('tilt'); }} />
+      <MetricCard icon={Droplets} label="Kelembapan tanah" value={num(latest?.soil_moisture_pct ?? latest?.soil_moisture_raw, chartConfig.moisture.digits)} unit={chartConfig.moisture.unit} status={metricStatus(latest?.soil_moisture_pct, risk.factors?.soil_moisture_pct?.score, latest?.soil_moisture_raw)} sub={latest?.soil_moisture_pct != null ? (latest?.soil_moisture_raw != null ? `raw ADC ${latest.soil_moisture_raw}` : 'Kelembapan terkalibrasi') : latest?.soil_moisture_raw != null ? 'Pembacaan mentah · belum terkalibrasi' : 'Data sensor belum tersedia'} series={chart.map(x => ({ v: x[chartConfig.moisture.key] })).filter(x => x.v != null)} onClick={() => setSelectedMetric('moisture')} />
+      <MetricCard icon={CloudRain} label="Hujan" value={num(latest?.rain_rate_mm_h ?? latest?.rain_raw, chartConfig.rain.digits)} unit={chartConfig.rain.unit} status={metricStatus(latest?.rain_rate_mm_h, risk.factors?.rain_rate_mm_h?.score, latest?.rain_raw)} sub={latest?.rain_rate_mm_h != null ? 'telemetri terukur' : latest?.rain_raw != null ? 'Pembacaan mentah · belum terkalibrasi' : 'Data sensor belum tersedia'} series={chart.map(x => ({ v: x[chartConfig.rain.key] })).filter(x => x.v != null)} onClick={() => setSelectedMetric('rain')} />
+      <MetricCard icon={Waves} label="Perubahan percepatan" value={num(latest?.vibration_mps2, 3)} unit="m/s²" status={metricStatus(latest?.vibration_mps2, risk.factors?.vibration_mps2?.score)} sub={latest?.vibration_mps2 != null ? 'derived dari accelerometer' : 'Data accelerometer belum tersedia'} series={chart.map(x => ({ v: x.vibration })).filter(x => x.v != null)} onClick={() => setSelectedMetric('vibration')} />
     </section>
 
     <div className="section-toolbar"><div><span className="section-kicker">TELEMETRY ANALYTICS</span><h2>Trend & signal context</h2></div><div className="toolbar-right"><div className="range-control">{[1, 6, 24, 168].map(h => <button key={h} className={range === h ? 'selected' : ''} onClick={() => setRange(h)}>{h === 1 ? '1H' : h === 6 ? '6H' : h === 24 ? '24H' : '7D'}</button>)}</div></div></div>
 
-    <section className="analytics-grid"><div className="panel analytics-panel"><div className="panel-head"><div><span>SELECTED SIGNAL</span><h3>{chartConfig[selectedMetric].label}</h3><p>Nilai yang benar-benar diterima backend dalam periode terpilih.</p></div><div className="signal-selector">{Object.entries(chartConfig).map(([key, cfg]) => <button key={key} className={selectedMetric === key ? 'selected' : ''} onClick={() => setSelectedMetric(key)}>{cfg.label}</button>)}</div></div>{chartData.length > 1 ? <ResponsiveContainer width="100%" height={300}><AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}><defs><linearGradient id="strataSignal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopOpacity={0.18} /><stop offset="100%" stopOpacity={0.01} /></linearGradient></defs><CartesianGrid stroke="#e9eef3" vertical={false} /><XAxis dataKey="t" type="number" domain={['dataMin', 'dataMax']} tickFormatter={v => new Date(v).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} stroke="#8b98a5" fontSize={10} axisLine={false} tickLine={false} /><YAxis stroke="#8b98a5" fontSize={10} axisLine={false} tickLine={false} /><Tooltip labelFormatter={v => new Date(v).toLocaleString('id-ID')} formatter={(v) => [`${num(v, chartConfig[selectedMetric].digits)} ${chartConfig[selectedMetric].unit}`, chartConfig[selectedMetric].label]} contentStyle={{ border: '1px solid #dfe6ed', borderRadius: 10, boxShadow: '0 10px 30px rgba(20,35,50,.08)', fontSize: 11 }} /><Area dataKey={chartConfig[selectedMetric].key} type="monotone" stroke="#1769d2" strokeWidth={2.3} fill="url(#strataSignal)" connectNulls /></AreaChart></ResponsiveContainer> : <Empty title="Belum cukup data untuk trend" copy="Minimal dua sampel aktual diperlukan agar perubahan parameter dapat divisualisasikan." />}</div>
+    <section className="analytics-grid"><div className="panel analytics-panel"><div className="panel-head"><div><span>SELECTED SIGNAL</span><h3>{chartConfig[selectedMetric].label} ({chartConfig[selectedMetric].unit})</h3><p>{chartConfig[selectedMetric].unit === 'ADC' ? 'Pembacaan ADC mentah · belum terkalibrasi.' : 'Nilai yang benar-benar diterima backend dalam periode terpilih.'}</p></div><div className="signal-selector">{Object.entries(chartConfig).map(([key, cfg]) => <button key={key} className={selectedMetric === key ? 'selected' : ''} onClick={() => setSelectedMetric(key)}>{cfg.label}</button>)}</div></div>{chartData.length > 1 ? <ResponsiveContainer width="100%" height={300}><AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}><defs><linearGradient id="strataSignal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopOpacity={0.18} /><stop offset="100%" stopOpacity={0.01} /></linearGradient></defs><CartesianGrid stroke="#e9eef3" vertical={false} /><XAxis dataKey="t" type="number" domain={['dataMin', 'dataMax']} tickFormatter={v => new Date(v).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} stroke="#8b98a5" fontSize={10} axisLine={false} tickLine={false} /><YAxis stroke="#8b98a5" fontSize={10} axisLine={false} tickLine={false} /><Tooltip labelFormatter={v => new Date(v).toLocaleString('id-ID')} formatter={(v) => [`${num(v, chartConfig[selectedMetric].digits)} ${chartConfig[selectedMetric].unit}`, chartConfig[selectedMetric].label]} contentStyle={{ border: '1px solid #dfe6ed', borderRadius: 10, boxShadow: '0 10px 30px rgba(20,35,50,.08)', fontSize: 11 }} /><Area dataKey={chartConfig[selectedMetric].key} type="monotone" stroke="#1769d2" strokeWidth={2.3} fill="url(#strataSignal)" connectNulls /></AreaChart></ResponsiveContainer> : <Empty title="Belum cukup data untuk trend" copy="Minimal dua sampel aktual diperlukan agar perubahan parameter dapat divisualisasikan." />}</div>
       <div className="panel"><div className="panel-head"><div><span>RISK COMPOSITION</span><h3>Kontributor indeks</h3><p>Bobot mengikuti konfigurasi rule engine saat ini.</p></div><Gauge size={18} /></div><div className="risk-factors">{riskFactors.length ? riskFactors.map(([key, f]) => <div className="risk-factor" key={key}><div><span>{labelFor(key)}</span><b>{f.score}/100</b></div><div className="factor-track"><i style={{ width: `${Math.max(0, Math.min(100, f.score))}%` }} /></div><small>weight {Math.round((f.weight || 0) * 100)}% · value {num(f.value, key === 'vibration_mps2' ? 3 : 1)}</small></div>) : <Empty title="Risk index belum tersedia" />}</div></div>
     </section>
 
@@ -300,7 +308,7 @@ function Pipeline({ online, hasData, api, buffered }) {
 
 function TelemetryPage({ data, exportCsv }) {
   const rows = data?.readings || [];
-  return <section className="page"><section className="page-header"><div><span className="eyebrow">OBSERVABILITY</span><h1>Live Telemetry</h1><p>Riwayat dibaca dari backend; sampel terbaru juga masuk melalui stream real-time.</p></div><button className="primary" onClick={exportCsv} disabled={!rows.length}><Download size={14} /> Export CSV</button></section><div className="panel table-panel"><div className="table-toolbar"><div><b>{rows.length}</b><span> records pada window aktif</span></div><span className="data-note"><ShieldCheck size={13} /> No synthetic telemetry</span></div><div className="table-scroll"><table><thead><tr><th>Timestamp</th><th>Seq</th><th>Tilt</th><th>Moisture</th><th>Rain</th><th>Vibration</th><th>Battery</th><th>RSSI</th><th>Risk</th></tr></thead><tbody>{rows.slice().reverse().map(r => <tr key={r.id}><td>{fmt(eventTs(r))}</td><td className="mono">{r.sequence ?? '—'}</td><td>{r.tilt_deg != null ? `${num(r.tilt_deg, 2)}°` : '—'}</td><td>{r.soil_moisture_pct != null ? `${num(r.soil_moisture_pct, 1)}%` : '—'}</td><td>{r.rain_rate_mm_h != null ? num(r.rain_rate_mm_h, 1) : '—'}</td><td>{r.vibration_mps2 != null ? num(r.vibration_mps2, 3) : '—'}</td><td>{r.battery_pct != null ? `${num(r.battery_pct, 0)}%` : '—'}</td><td>{r.wifi_rssi_dbm ?? '—'}</td><td><StatusPill status={r.status} online /></td></tr>)}</tbody></table>{!rows.length && <Empty />}</div></div></section>;
+  return <section className="page"><section className="page-header"><div><span className="eyebrow">OBSERVABILITY</span><h1>Live Telemetry</h1><p>Riwayat dibaca dari backend; sampel terbaru juga masuk melalui stream real-time.</p></div><button className="primary" onClick={exportCsv} disabled={!rows.length}><Download size={14} /> Export CSV</button></section><div className="panel table-panel"><div className="table-toolbar"><div><b>{rows.length}</b><span> records pada window aktif</span></div><span className="data-note"><ShieldCheck size={13} /> No synthetic telemetry</span></div><div className="table-scroll"><table><thead><tr><th>Timestamp</th><th>Seq</th><th>Tilt</th><th>Moisture</th><th>Rain</th><th>Vibration</th><th>Battery</th><th>RSSI</th><th>Risk</th></tr></thead><tbody>{rows.slice().reverse().map(r => <tr key={r.id}><td>{fmt(eventTs(r))}</td><td className="mono">{r.sequence ?? '—'}</td><td>{r.tilt_deg != null ? `${num(r.tilt_deg, 2)}°` : '—'}</td><td>{r.soil_moisture_pct != null ? `${num(r.soil_moisture_pct, 1)}%` : r.soil_moisture_raw != null ? `${num(r.soil_moisture_raw, 0)} ADC` : '—'}</td><td>{r.rain_rate_mm_h != null ? `${num(r.rain_rate_mm_h, 1)} mm/j` : r.rain_raw != null ? `${num(r.rain_raw, 0)} ADC` : '—'}</td><td>{r.vibration_mps2 != null ? num(r.vibration_mps2, 3) : '—'}</td><td>{r.battery_pct != null ? `${num(r.battery_pct, 0)}%` : '—'}</td><td>{r.wifi_rssi_dbm ?? '—'}</td><td><StatusPill status={r.status} online /></td></tr>)}</tbody></table>{!rows.length && <Empty />}</div></div></section>;
 }
 
 function AlertsPage({ alerts, onAction, onSelect }) {

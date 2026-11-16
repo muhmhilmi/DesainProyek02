@@ -1,1 +1,1226 @@
-[]
+[
+  {
+    "id": "35b7d15a-1a28-440b-9588-f5d336d0833e",
+    "timestamp": "2026-10-24T02:39:14.085Z",
+    "request_id": "826d0302-d8c1-4fc3-85a9-da092af47784",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5151",
+    "sequence": 5151,
+    "sequence_gap": 0
+  },
+  {
+    "id": "07148562-6963-4615-a878-9973427abd27",
+    "timestamp": "2026-10-24T02:39:07.979Z",
+    "request_id": "d9b5cc79-4cc5-48ab-be3d-dae873708e15",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5150",
+    "sequence": 5150,
+    "sequence_gap": 0
+  },
+  {
+    "id": "3ed91f77-e4af-4518-939d-a37170dfac34",
+    "timestamp": "2026-10-24T02:39:04.973Z",
+    "request_id": "0f296479-bd80-402d-9ba2-43f582ed4539",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "140c016e-34f6-4513-a5aa-cc5787b87ed0",
+    "timestamp": "2026-10-24T02:39:02.192Z",
+    "request_id": "6830b67f-0acb-4191-bd0c-4d6cc93c7f7e",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5149",
+    "sequence": 5149,
+    "sequence_gap": 0
+  },
+  {
+    "id": "82c70d73-c6b5-44db-8473-32b1bded304a",
+    "timestamp": "2026-10-24T02:38:56.024Z",
+    "request_id": "030be616-fbda-4217-aa91-d0076b9e9fa9",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5148",
+    "sequence": 5148,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f0366b65-5e93-474c-87a1-35c20534f74a",
+    "timestamp": "2026-10-24T02:38:50.799Z",
+    "request_id": "d52fdc28-306e-4a2b-8a77-67815ea34463",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5147",
+    "sequence": 5147,
+    "sequence_gap": 0
+  },
+  {
+    "id": "a19f5426-1a49-4f9f-92b9-4b674ae099ac",
+    "timestamp": "2026-10-24T02:38:49.850Z",
+    "request_id": "e815c199-5320-4382-9841-c04208ce6b2b",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "2c4a22f5-065a-4459-9c0f-cf38c4769069",
+    "timestamp": "2026-10-24T02:38:47.665Z",
+    "request_id": "28ee7d2e-ecd3-4468-99be-1667e2423499",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5146",
+    "sequence": 5146,
+    "sequence_gap": 0
+  },
+  {
+    "id": "2d2e5d60-b072-4038-80cb-710ac71b0673",
+    "timestamp": "2026-10-24T02:38:39.115Z",
+    "request_id": "3e8fa72e-8188-42db-ac8d-e41bfbec3be4",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5145",
+    "sequence": 5145,
+    "sequence_gap": 0
+  },
+  {
+    "id": "1bf9060e-b54d-4bb3-809b-7d68a1857359",
+    "timestamp": "2026-10-24T02:38:33.798Z",
+    "request_id": "d9a3f988-9ba2-41d7-8bd6-5703ad02260b",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "7e263eb7-b013-4e17-8a12-1b1c10ca3efb",
+    "timestamp": "2026-10-24T02:38:32.870Z",
+    "request_id": "31a602be-be98-4cdb-836b-29216e56aae3",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5144",
+    "sequence": 5144,
+    "sequence_gap": 0
+  },
+  {
+    "id": "493a36a5-c0e7-4a6b-85ff-9ac029198f09",
+    "timestamp": "2026-10-24T02:38:26.985Z",
+    "request_id": "9ed9f8c0-ca8c-4fa1-a40c-f04fcc7bdb4d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5143",
+    "sequence": 5143,
+    "sequence_gap": 0
+  },
+  {
+    "id": "06e337fc-734b-419d-ae31-782056465079",
+    "timestamp": "2026-10-24T02:38:20.802Z",
+    "request_id": "70b5fdaf-3a75-495d-89f7-c2fe3ded7f9f",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5142",
+    "sequence": 5142,
+    "sequence_gap": 0
+  },
+  {
+    "id": "626156c4-4af1-451f-9d28-70447aa15fe7",
+    "timestamp": "2026-10-24T02:38:18.590Z",
+    "request_id": "7255d4f7-6d2f-4f93-bc62-098d860051a5",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "fa9fcb90-edf0-452e-878b-c068e5dba0ff",
+    "timestamp": "2026-10-24T02:38:14.968Z",
+    "request_id": "46c7f6fc-c277-42fb-a8df-88e823bea7b8",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5141",
+    "sequence": 5141,
+    "sequence_gap": 0
+  },
+  {
+    "id": "99eb0836-6bd8-48c8-9b9f-f777765c416f",
+    "timestamp": "2026-10-24T02:38:08.847Z",
+    "request_id": "51183be0-3c47-4736-8f81-5b02edb47fff",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5140",
+    "sequence": 5140,
+    "sequence_gap": 0
+  },
+  {
+    "id": "d67784de-58eb-4f24-abe3-b225e67c1be0",
+    "timestamp": "2026-10-24T02:38:03.595Z",
+    "request_id": "35aea460-d3e2-4304-a172-a0a550bb8b51",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "9632fe12-df61-4199-8f70-d860d7217689",
+    "timestamp": "2026-10-24T02:38:02.678Z",
+    "request_id": "4ec4de5c-ee0a-4d6d-a4bf-33fe20b97302",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5139",
+    "sequence": 5139,
+    "sequence_gap": 0
+  },
+  {
+    "id": "c9d2bf61-754c-4bf9-adaf-9814cd9da595",
+    "timestamp": "2026-10-24T02:37:56.673Z",
+    "request_id": "8f33c2d1-ddf6-4bc5-8618-6a10a1993001",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5138",
+    "sequence": 5138,
+    "sequence_gap": 0
+  },
+  {
+    "id": "e120cb10-dd30-4e11-9040-2a9e4fec1d94",
+    "timestamp": "2026-10-24T02:37:50.830Z",
+    "request_id": "95ab9743-3b2f-4d17-9865-d4e9c612fe8a",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5137",
+    "sequence": 5137,
+    "sequence_gap": 0
+  },
+  {
+    "id": "c0ac253d-ced7-4bf8-b6d9-a2f26be270e4",
+    "timestamp": "2026-10-24T02:37:48.472Z",
+    "request_id": "bc675e08-8caf-4a7e-9f4d-dfff233f3467",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "94c68e81-11d2-4391-80ce-6e5725751c90",
+    "timestamp": "2026-10-24T02:37:44.589Z",
+    "request_id": "815de711-3421-4ac2-963e-f3cc84ab0551",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5136",
+    "sequence": 5136,
+    "sequence_gap": 0
+  },
+  {
+    "id": "aae181cf-c080-4a3b-9b9b-2d2212c165a5",
+    "timestamp": "2026-10-24T02:37:38.650Z",
+    "request_id": "5e0f0fe2-41cd-4b80-a2d0-0270b90d10a0",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5135",
+    "sequence": 5135,
+    "sequence_gap": 0
+  },
+  {
+    "id": "5480b0a3-d2a1-463b-85d0-c60f525b2b7c",
+    "timestamp": "2026-10-24T02:37:33.375Z",
+    "request_id": "bc515fb8-6e4c-4f19-8bf4-660dcba0d863",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "5dd4a438-2f56-4706-8ab3-8c0ec49e11e2",
+    "timestamp": "2026-10-24T02:37:32.452Z",
+    "request_id": "68190ae0-e332-438e-a7b3-628b02c9f264",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5134",
+    "sequence": 5134,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f6c3ea8c-1495-4f33-b99f-ad85164857df",
+    "timestamp": "2026-10-24T02:37:26.399Z",
+    "request_id": "9d0c0c9e-ee2e-4845-828e-37b5a583227b",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5133",
+    "sequence": 5133,
+    "sequence_gap": 0
+  },
+  {
+    "id": "e94519fc-ab64-438f-8091-484f773baed3",
+    "timestamp": "2026-10-24T02:37:20.386Z",
+    "request_id": "25c17b12-cbf9-485e-afac-520c47f0825d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5132",
+    "sequence": 5132,
+    "sequence_gap": 0
+  },
+  {
+    "id": "404064e5-bdbd-47c1-aa35-3fe2e4273438",
+    "timestamp": "2026-10-24T02:37:18.165Z",
+    "request_id": "9f53cb06-900b-4633-8590-f686c8d284ca",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "799a2f81-0447-4637-aef3-57263b709b21",
+    "timestamp": "2026-10-24T02:37:14.940Z",
+    "request_id": "8c4b52e1-5796-43af-97c2-d607c6b7a210",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5131",
+    "sequence": 5131,
+    "sequence_gap": 0
+  },
+  {
+    "id": "3b04c5a4-1676-436b-bbdf-4bc265929d95",
+    "timestamp": "2026-10-24T02:37:05.499Z",
+    "request_id": "02f5a501-1208-4aee-85d1-1776e11bac4c",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5130",
+    "sequence": 5130,
+    "sequence_gap": 0
+  },
+  {
+    "id": "19c1d1e3-6349-400f-b694-c93a36ff646f",
+    "timestamp": "2026-10-24T02:37:03.166Z",
+    "request_id": "344c6ece-7cb5-4d5b-96b0-d2b42c4228a6",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "b7e7909b-47e2-4c55-a5bd-4c93eb5ee65a",
+    "timestamp": "2026-10-24T02:36:59.423Z",
+    "request_id": "2443baec-7c40-45d0-a5db-8b989023ee3d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5129",
+    "sequence": 5129,
+    "sequence_gap": 0
+  },
+  {
+    "id": "48d1b716-1d7a-46a8-b9a8-4b05473a6ed9",
+    "timestamp": "2026-10-24T02:36:53.804Z",
+    "request_id": "cec5f953-55d8-4593-8fb6-8bca39942739",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5128",
+    "sequence": 5128,
+    "sequence_gap": 0
+  },
+  {
+    "id": "99012f89-8f50-4346-a45e-44da78e5cda0",
+    "timestamp": "2026-10-24T02:36:48.213Z",
+    "request_id": "32d7c7f4-86d2-4f63-82ed-681c0a377f2c",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "dba60201-1f0b-458d-a4f8-cf412dd22011",
+    "timestamp": "2026-10-24T02:36:47.241Z",
+    "request_id": "7b080f23-658c-434e-92d5-e2d4b79be14c",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5127",
+    "sequence": 5127,
+    "sequence_gap": 0
+  },
+  {
+    "id": "89b0d7b9-3aa4-4d5f-9486-e329d8ffadd9",
+    "timestamp": "2026-10-24T02:36:41.516Z",
+    "request_id": "49479d89-b565-4b69-bbdc-d6b18d1ebd53",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5126",
+    "sequence": 5126,
+    "sequence_gap": 0
+  },
+  {
+    "id": "b88762f7-15a8-427f-af57-158f8c9e4249",
+    "timestamp": "2026-10-24T02:36:35.578Z",
+    "request_id": "e86d80a0-ea0e-4cbc-91f2-b0856a011c2a",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5125",
+    "sequence": 5125,
+    "sequence_gap": 0
+  },
+  {
+    "id": "a3e07bbd-bd6c-4a40-972c-0b04c34d3513",
+    "timestamp": "2026-10-24T02:36:32.224Z",
+    "request_id": "284e3ef4-72c1-4454-8840-826206c25019",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "a3a8e104-4fb4-4a58-bded-4c61202652e4",
+    "timestamp": "2026-10-24T02:36:29.205Z",
+    "request_id": "30edaf6b-817f-4c4f-b383-cd72389ae226",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5124",
+    "sequence": 5124,
+    "sequence_gap": 0
+  },
+  {
+    "id": "a50de0bb-debc-4087-9333-f339720588c5",
+    "timestamp": "2026-10-24T02:36:23.211Z",
+    "request_id": "0f73fb3d-2456-4c25-abf9-b27770fea7d3",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5123",
+    "sequence": 5123,
+    "sequence_gap": 0
+  },
+  {
+    "id": "6045c0ff-1460-43b0-b91e-08e9f3cf9c73",
+    "timestamp": "2026-10-24T02:36:18.009Z",
+    "request_id": "fe669ff9-fe3a-4947-b989-44eda59129d3",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5122",
+    "sequence": 5122,
+    "sequence_gap": 0
+  },
+  {
+    "id": "a15d3738-ad08-4538-b7d7-d8b93935edf6",
+    "timestamp": "2026-10-24T02:36:16.992Z",
+    "request_id": "3c8d7ac7-9388-431d-a974-4753ce6f10cf",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "59927912-fc0a-43a4-9e76-58953636f5f8",
+    "timestamp": "2026-10-24T02:36:11.010Z",
+    "request_id": "6549ed25-c09f-4243-a637-0a242c50e05a",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5121",
+    "sequence": 5121,
+    "sequence_gap": 0
+  },
+  {
+    "id": "5ddf92d2-b003-43c4-a288-97036a60a21e",
+    "timestamp": "2026-10-24T02:36:05.824Z",
+    "request_id": "9414649a-5a4c-4c89-9082-182e71a16644",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5120",
+    "sequence": 5120,
+    "sequence_gap": 0
+  },
+  {
+    "id": "9d113a21-76ca-4c18-b9ab-1625018978e3",
+    "timestamp": "2026-10-24T02:36:04.852Z",
+    "request_id": "bb70d128-4cf0-447c-8ba4-43a1624b8d94",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "fb60888e-4689-4e88-9c3f-38e35473ab92",
+    "timestamp": "2026-10-24T02:35:58.715Z",
+    "request_id": "fba34e03-c616-41cc-b1a4-55b13a74571b",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5119",
+    "sequence": 5119,
+    "sequence_gap": 0
+  },
+  {
+    "id": "cfac0ada-f786-4257-b97b-de5db80b0b9b",
+    "timestamp": "2026-10-24T02:35:52.722Z",
+    "request_id": "ceaac160-f17e-4a48-a162-28172e07524c",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5118",
+    "sequence": 5118,
+    "sequence_gap": 0
+  },
+  {
+    "id": "d899c6f8-e179-4c24-bcba-f2f3e79fcef0",
+    "timestamp": "2026-10-24T02:35:47.371Z",
+    "request_id": "73e0f429-34f7-471e-b8d1-a4b4544164bb",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5117",
+    "sequence": 5117,
+    "sequence_gap": 0
+  },
+  {
+    "id": "fcea6d1e-3455-423f-842d-42c983f7f7ff",
+    "timestamp": "2026-10-24T02:35:46.412Z",
+    "request_id": "2a015938-edfe-464b-b7e5-5b1555f885e3",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "3912fa19-1c3c-4026-927c-7af8469878b1",
+    "timestamp": "2026-10-24T02:35:39.205Z",
+    "request_id": "963bddb3-762f-4b39-acc6-aeab34b6916e",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5116",
+    "sequence": 5116,
+    "sequence_gap": 0
+  },
+  {
+    "id": "1f04f862-c6d8-48c5-a298-55138934166a",
+    "timestamp": "2026-10-24T02:35:33.188Z",
+    "request_id": "99d9eb1e-c8a7-407f-bba8-6ff98b2b739d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5115",
+    "sequence": 5115,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f54018a3-9283-48a6-93a7-3bda21fbb23d",
+    "timestamp": "2026-10-24T02:35:30.966Z",
+    "request_id": "5eb06475-cbf1-4d87-afcc-16713efa49f4",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "fcd6708f-c457-465a-a152-34a8767d6757",
+    "timestamp": "2026-10-24T02:35:27.166Z",
+    "request_id": "08be37fc-5d9e-432c-ab59-628e33f88b0c",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5114",
+    "sequence": 5114,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f0720935-7140-4ac5-82c2-463bdb3f6a2b",
+    "timestamp": "2026-10-24T02:35:21.180Z",
+    "request_id": "825c867c-52a4-4b8f-af4f-f24472b6432b",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5113",
+    "sequence": 5113,
+    "sequence_gap": 0
+  },
+  {
+    "id": "43e7d63f-a312-412f-92f7-c0198b11328c",
+    "timestamp": "2026-10-24T02:35:15.948Z",
+    "request_id": "d9002ad4-d5b9-4fb3-b574-ff6a0dc8b9d7",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "3286ee0a-be0e-4485-9892-d4f50bbacd47",
+    "timestamp": "2026-10-24T02:35:15.035Z",
+    "request_id": "1319db37-48f5-4d13-8d91-30ffdf583454",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5112",
+    "sequence": 5112,
+    "sequence_gap": 0
+  },
+  {
+    "id": "c36e9f07-aec8-4938-a0b3-fe97f995c4ae",
+    "timestamp": "2026-10-24T02:35:12.799Z",
+    "request_id": "7257eb96-0212-4550-9eb8-7650a75fb597",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5111",
+    "sequence": 5111,
+    "sequence_gap": 0
+  },
+  {
+    "id": "8aa691dd-477e-4acb-98e6-737ad3f128c2",
+    "timestamp": "2026-10-24T02:35:04.431Z",
+    "request_id": "0dfb0599-a6cf-45cc-9762-76a2c3d8eeee",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5110",
+    "sequence": 5110,
+    "sequence_gap": 0
+  },
+  {
+    "id": "aae4b1d5-41f1-4434-9764-aeacb40321b6",
+    "timestamp": "2026-10-24T02:35:00.716Z",
+    "request_id": "188931cc-b35c-483e-a275-bbd60b058cca",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "f1887411-d5b9-486c-be9d-4a45ab5d33d2",
+    "timestamp": "2026-10-24T02:34:59.412Z",
+    "request_id": "6f71c2f9-6532-48eb-8954-2351fbd1d916",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5109",
+    "sequence": 5109,
+    "sequence_gap": 0
+  },
+  {
+    "id": "562dac61-0596-464c-b5a5-f2e7bbadac9d",
+    "timestamp": "2026-10-24T02:34:53.296Z",
+    "request_id": "51d2a19f-a50c-4869-a860-93ac32eec295",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5108",
+    "sequence": 5108,
+    "sequence_gap": 0
+  },
+  {
+    "id": "09c2fd8c-b67f-4fb8-83e0-c20541ccd410",
+    "timestamp": "2026-10-24T02:34:50.892Z",
+    "request_id": "3257e32d-1b20-45ad-9c9a-073ff46cb5c5",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5107",
+    "sequence": 5107,
+    "sequence_gap": 0
+  },
+  {
+    "id": "a353b248-1df9-4536-88db-6e5314e339e1",
+    "timestamp": "2026-10-24T02:34:45.722Z",
+    "request_id": "8bb5f887-fa3e-45da-bf38-eaf03ba3191d",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "d12ebf7b-fa6e-4f0d-b0ce-bcf74b4b879a",
+    "timestamp": "2026-10-24T02:34:42.005Z",
+    "request_id": "e363bc3f-d154-4986-b3d2-10e43c9a57ed",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5106",
+    "sequence": 5106,
+    "sequence_gap": 0
+  },
+  {
+    "id": "565bdb9c-4045-45a3-9847-ac37cf2e1b42",
+    "timestamp": "2026-10-24T02:34:36.060Z",
+    "request_id": "59778a06-b604-4372-808f-9c7010812ba7",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5105",
+    "sequence": 5105,
+    "sequence_gap": 0
+  },
+  {
+    "id": "2ac9721b-d741-46f2-9ca0-561d370ab8c6",
+    "timestamp": "2026-10-24T02:34:30.710Z",
+    "request_id": "49229376-2066-407e-8b60-d592930d2437",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "5a34b843-264a-4814-a0e8-59673572bea0",
+    "timestamp": "2026-10-24T02:34:29.784Z",
+    "request_id": "8a66efcb-3bdc-422f-94b4-0f8873c98748",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5104",
+    "sequence": 5104,
+    "sequence_gap": 0
+  },
+  {
+    "id": "51f9fb74-dffb-4e95-90cf-7914a4fb97ce",
+    "timestamp": "2026-10-24T02:34:23.724Z",
+    "request_id": "d5e7b450-6273-43fe-800e-4639540814dc",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5103",
+    "sequence": 5103,
+    "sequence_gap": 0
+  },
+  {
+    "id": "7178d968-0655-451b-914b-35d4e3a9a241",
+    "timestamp": "2026-10-24T02:34:17.636Z",
+    "request_id": "bddbd648-0bc6-4511-8b9f-d79c6eebf0fb",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5102",
+    "sequence": 5102,
+    "sequence_gap": 0
+  },
+  {
+    "id": "0ec754e8-8c89-44be-8929-fc45d4b5d2ef",
+    "timestamp": "2026-10-24T02:34:15.421Z",
+    "request_id": "f6827e0f-9c85-4c7b-a1dd-722be914aafe",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "0ae35258-d5e3-4683-bb4c-44d7744ed6a8",
+    "timestamp": "2026-10-24T02:34:11.652Z",
+    "request_id": "0aae49a6-88f8-4372-b659-61a4d0cb9733",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5101",
+    "sequence": 5101,
+    "sequence_gap": 0
+  },
+  {
+    "id": "9040187f-7da3-446f-9a9b-bf6b13f0a106",
+    "timestamp": "2026-10-24T02:34:05.956Z",
+    "request_id": "b13f6018-9c36-423d-9944-18e11859b646",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5100",
+    "sequence": 5100,
+    "sequence_gap": 0
+  },
+  {
+    "id": "da4dc154-6153-4148-9399-f4b34dc260a9",
+    "timestamp": "2026-10-24T02:34:00.437Z",
+    "request_id": "0dcdb3cb-23ea-4b27-8d4b-d1ade82e12aa",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "e054b42a-5696-4f6a-a96e-776a8befd416",
+    "timestamp": "2026-10-24T02:33:59.506Z",
+    "request_id": "13b8d5b8-acb6-478d-b2ce-a4007f2bf772",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5099",
+    "sequence": 5099,
+    "sequence_gap": 0
+  },
+  {
+    "id": "61cfb20f-3d00-43e9-8669-40d0d1d141c4",
+    "timestamp": "2026-10-24T02:33:53.289Z",
+    "request_id": "90322bcd-54bd-4c3c-83a6-18eda58aad6d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5098",
+    "sequence": 5098,
+    "sequence_gap": 0
+  },
+  {
+    "id": "ec9f26da-087d-49b2-a08d-ffc9a4cd7f6f",
+    "timestamp": "2026-10-24T02:33:47.373Z",
+    "request_id": "d617ff10-65e0-43f1-90c2-f6fe4c47d615",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5097",
+    "sequence": 5097,
+    "sequence_gap": 0
+  },
+  {
+    "id": "1dfec01a-cf4b-4d8d-aa3f-1349181da5cc",
+    "timestamp": "2026-10-24T02:33:45.063Z",
+    "request_id": "ed61b741-c3cb-4ef4-bc7a-a3db5e8cab5c",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "3779896a-7ac3-4353-b4b4-47b8fc4dacc2",
+    "timestamp": "2026-10-24T02:33:41.150Z",
+    "request_id": "6c0cc243-2e27-444c-854b-f253618e4a8f",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5096",
+    "sequence": 5096,
+    "sequence_gap": 0
+  },
+  {
+    "id": "516b7658-cc06-4a1f-b959-2eeeb5e57b8c",
+    "timestamp": "2026-10-24T02:33:35.135Z",
+    "request_id": "7280c984-1fa3-4cc7-9b5e-689fc458b4e5",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5095",
+    "sequence": 5095,
+    "sequence_gap": 0
+  },
+  {
+    "id": "c754b0c9-6a8e-425c-9577-59a727aa69bc",
+    "timestamp": "2026-10-24T02:33:29.936Z",
+    "request_id": "f284f870-d2f1-40ee-ab82-10a7ffa2658b",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "740f9820-a883-4d80-80b6-bc992e74c6b7",
+    "timestamp": "2026-10-24T02:33:29.024Z",
+    "request_id": "9b7b1360-3819-4b8e-ba0e-9fa878b05cbf",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5094",
+    "sequence": 5094,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f2b9b78e-55f9-4e1c-a484-d7057db0d9f8",
+    "timestamp": "2026-10-24T02:33:22.892Z",
+    "request_id": "4e5af301-9aff-4436-8faa-59801d50e35c",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5093",
+    "sequence": 5093,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f176e40a-eb24-41b2-9f54-4472da3bf836",
+    "timestamp": "2026-10-24T02:33:16.883Z",
+    "request_id": "b24780c1-3ab4-4115-9d5c-65d14ff02f48",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5092",
+    "sequence": 5092,
+    "sequence_gap": 0
+  },
+  {
+    "id": "60e39fe3-562f-4a40-9910-e77b935f26e5",
+    "timestamp": "2026-10-24T02:33:14.627Z",
+    "request_id": "f0e8c6ae-976f-476d-bf8c-4a751ad9c355",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "b74a240f-5319-4a18-a305-8ff7859fbd13",
+    "timestamp": "2026-10-24T02:33:10.871Z",
+    "request_id": "f36fa83e-8e1d-4110-a5a4-fba6ccfea4fb",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5091",
+    "sequence": 5091,
+    "sequence_gap": 0
+  },
+  {
+    "id": "d9b75738-82dc-4d25-acae-e7e115db969f",
+    "timestamp": "2026-10-24T02:33:04.925Z",
+    "request_id": "636e5b72-43f7-456d-bdf0-fe17696c3a8a",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5090",
+    "sequence": 5090,
+    "sequence_gap": 0
+  },
+  {
+    "id": "ffac4281-0016-42be-ad03-becf00379289",
+    "timestamp": "2026-10-24T02:32:59.621Z",
+    "request_id": "ab989324-6b13-4736-a1f9-a3b41a522950",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "ce341ca0-bdfa-4ee4-8088-e22e30d8af28",
+    "timestamp": "2026-10-24T02:32:58.708Z",
+    "request_id": "ad2a3fe3-11b8-421e-970c-2ee82a0b61c2",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5089",
+    "sequence": 5089,
+    "sequence_gap": 0
+  },
+  {
+    "id": "97e3400a-40bc-4584-96d6-7ee43d09619a",
+    "timestamp": "2026-10-24T02:32:52.739Z",
+    "request_id": "136846c3-0e9e-4261-bae7-a6620117cf1c",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5088",
+    "sequence": 5088,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f79f4fb3-6f8d-4dc8-b6c4-add000a263da",
+    "timestamp": "2026-10-24T02:32:46.708Z",
+    "request_id": "f9b009ed-aa5a-48aa-aae4-34cbd49d18d6",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5087",
+    "sequence": 5087,
+    "sequence_gap": 0
+  },
+  {
+    "id": "2133ee14-faef-4fdf-85b8-88c21cbe6446",
+    "timestamp": "2026-10-24T02:32:44.390Z",
+    "request_id": "050e81bd-77ad-4283-ab93-9dc5aa21a3dc",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "1b552859-9f98-4891-ad8a-3a8929eea393",
+    "timestamp": "2026-10-24T02:32:40.624Z",
+    "request_id": "676e037e-bac3-4f6b-bab7-af2da3f08c66",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5086",
+    "sequence": 5086,
+    "sequence_gap": 0
+  },
+  {
+    "id": "91c41334-bfa6-4294-aaf5-30ffcfdfcbc8",
+    "timestamp": "2026-10-24T02:32:34.673Z",
+    "request_id": "6dfacd8c-5919-4eef-a040-18edc2812015",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5085",
+    "sequence": 5085,
+    "sequence_gap": 0
+  },
+  {
+    "id": "556587d5-1412-456f-b86b-064b41948627",
+    "timestamp": "2026-10-24T02:32:29.393Z",
+    "request_id": "0338faaa-2116-4cf7-b931-5de2d76f012a",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "40d1ba50-7860-485d-9234-2b87351f4024",
+    "timestamp": "2026-10-24T02:32:28.469Z",
+    "request_id": "8a89a0f1-4bf6-4219-b796-6bf46a40447f",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5084",
+    "sequence": 5084,
+    "sequence_gap": 0
+  },
+  {
+    "id": "6443fc12-aaee-4b10-bfd4-2714956ce0a2",
+    "timestamp": "2026-10-24T02:32:22.387Z",
+    "request_id": "f5c17992-bf6f-46f6-97b4-1ef63281d13a",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5083",
+    "sequence": 5083,
+    "sequence_gap": 0
+  },
+  {
+    "id": "938f3b66-13a5-4e76-925b-e2ff9ef03e3a",
+    "timestamp": "2026-10-24T02:32:16.545Z",
+    "request_id": "019bcd26-b9d5-4bce-864a-10709a2b2ebb",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5082",
+    "sequence": 5082,
+    "sequence_gap": 0
+  },
+  {
+    "id": "b04ddefc-1230-48d9-860f-f26e39877e7b",
+    "timestamp": "2026-10-24T02:32:14.175Z",
+    "request_id": "9a97d593-49ff-414b-a22e-f73c8b256971",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "6a80da36-a1b9-4d17-b4da-97ffdeaf67ed",
+    "timestamp": "2026-10-24T02:32:10.373Z",
+    "request_id": "76068995-77d8-41ad-8a72-c2d7bfd3e9b1",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5081",
+    "sequence": 5081,
+    "sequence_gap": 0
+  },
+  {
+    "id": "fc6f073b-25f6-4249-b366-9cbaaf35a027",
+    "timestamp": "2026-10-24T02:32:04.359Z",
+    "request_id": "4cfc3eee-66cd-48b4-ba9a-758b7cf07472",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5080",
+    "sequence": 5080,
+    "sequence_gap": 0
+  },
+  {
+    "id": "8bc18f12-6f67-40f8-81a9-86e9bbd3a2bc",
+    "timestamp": "2026-10-24T02:31:59.179Z",
+    "request_id": "cb0e393b-8758-4f9e-9f8f-946cd0dbd122",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "e1e9fd7d-961c-48a4-9135-bc3f1edafebd",
+    "timestamp": "2026-10-24T02:31:58.261Z",
+    "request_id": "e0d7abbd-1e1b-4c1c-b192-f7cfcc383050",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5079",
+    "sequence": 5079,
+    "sequence_gap": 0
+  },
+  {
+    "id": "e497030d-6063-453a-9f1b-5f88c3487e86",
+    "timestamp": "2026-10-24T02:31:52.057Z",
+    "request_id": "1282863a-6c8f-47f5-977e-9d937b1b0bcd",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5078",
+    "sequence": 5078,
+    "sequence_gap": 0
+  },
+  {
+    "id": "8e008182-7457-4277-aa02-fb5abe9be99a",
+    "timestamp": "2026-10-24T02:31:46.045Z",
+    "request_id": "53462adc-b39e-4fe1-b149-9e178a730fd4",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5077",
+    "sequence": 5077,
+    "sequence_gap": 0
+  },
+  {
+    "id": "1e3b2faa-af2d-47d7-a5e8-6d520cf94765",
+    "timestamp": "2026-10-24T02:31:43.820Z",
+    "request_id": "6de83fe4-0307-4af5-9ff6-5933f29e7513",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "f6bd6589-e23b-4fb4-9de3-4e5d8ad99096",
+    "timestamp": "2026-10-24T02:31:39.899Z",
+    "request_id": "05e69c15-282d-4b8d-84f8-8ea280a0d16d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5076",
+    "sequence": 5076,
+    "sequence_gap": 0
+  },
+  {
+    "id": "6878884f-edd6-4c1c-b4f9-92a307e4f04b",
+    "timestamp": "2026-10-24T02:31:33.914Z",
+    "request_id": "66e295e8-bff0-43a9-b3a8-1bb3ec19bd4f",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5075",
+    "sequence": 5075,
+    "sequence_gap": 0
+  },
+  {
+    "id": "bc182ff1-3c55-4466-bd5c-64d2d3360c0d",
+    "timestamp": "2026-10-24T02:31:28.696Z",
+    "request_id": "4ad4ec2f-7db3-4659-9ff3-850bdb5b4209",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "94a24112-ea5f-4509-a91b-3ead475362f2",
+    "timestamp": "2026-10-24T02:31:27.770Z",
+    "request_id": "5f0dc26d-a110-459e-8e4f-7ebd721cf872",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5074",
+    "sequence": 5074,
+    "sequence_gap": 0
+  },
+  {
+    "id": "69887bf1-e6ce-4c23-838a-4fb3d4d80706",
+    "timestamp": "2026-10-24T02:31:21.846Z",
+    "request_id": "8c48be9b-44ea-4270-aec4-992335cd5ac3",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5073",
+    "sequence": 5073,
+    "sequence_gap": 0
+  },
+  {
+    "id": "bc10befc-d020-422f-be55-567c8198e00a",
+    "timestamp": "2026-10-24T02:31:15.762Z",
+    "request_id": "8702dd8c-69e8-4697-a508-4e82ad048360",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5072",
+    "sequence": 5072,
+    "sequence_gap": 0
+  },
+  {
+    "id": "300fc5de-eb6e-4704-acc5-8938944c24ca",
+    "timestamp": "2026-10-24T02:31:13.562Z",
+    "request_id": "e2cae5ed-4a3d-4ce3-8b74-b52b258a2ab4",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "9376a278-a8ad-43f1-ae0d-36243ed61a6e",
+    "timestamp": "2026-10-24T02:31:09.775Z",
+    "request_id": "ded4725a-c261-4560-a2d0-5bc849470102",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5071",
+    "sequence": 5071,
+    "sequence_gap": 0
+  },
+  {
+    "id": "9c9b69c1-941b-46d6-bdf0-4976c54022a5",
+    "timestamp": "2026-10-24T02:31:03.891Z",
+    "request_id": "0a93bfa1-d538-4eee-8056-19673d44aaa5",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5070",
+    "sequence": 5070,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f0790b3b-6a12-4e66-9686-8ac282227d45",
+    "timestamp": "2026-10-24T02:30:58.576Z",
+    "request_id": "43409f5c-0960-482f-be79-b5031d56ae96",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "fb599f35-075e-4adc-83a9-031ba4bb45a3",
+    "timestamp": "2026-10-24T02:30:57.643Z",
+    "request_id": "5a52a342-c115-46e9-8c9b-d324e0da1020",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5069",
+    "sequence": 5069,
+    "sequence_gap": 0
+  },
+  {
+    "id": "208a9ddf-8db8-4ee7-9738-0938b52ce5e1",
+    "timestamp": "2026-10-24T02:30:51.700Z",
+    "request_id": "17703b4c-5423-4a1a-b455-201d55e0cbc7",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5068",
+    "sequence": 5068,
+    "sequence_gap": 0
+  },
+  {
+    "id": "88cd5767-67e6-4557-9296-840e826d5979",
+    "timestamp": "2026-10-24T02:30:45.657Z",
+    "request_id": "6f036760-35e8-4d8a-bc9d-6d7b5da793dd",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5067",
+    "sequence": 5067,
+    "sequence_gap": 0
+  },
+  {
+    "id": "79f99652-11af-45ad-9040-3b07f50ec362",
+    "timestamp": "2026-10-24T02:30:42.709Z",
+    "request_id": "5fb7681a-c0e9-436a-9068-3e8b6d39cbbe",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "3f65718f-8a2d-46c7-9740-6c7791a3cba3",
+    "timestamp": "2026-10-24T02:30:39.719Z",
+    "request_id": "73ec7cbd-a137-4cb9-b22f-302ad9227fa3",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5066",
+    "sequence": 5066,
+    "sequence_gap": 0
+  },
+  {
+    "id": "48cb1a02-073d-4b66-a213-338f0f07c460",
+    "timestamp": "2026-10-24T02:30:33.733Z",
+    "request_id": "013f6a69-a435-4952-9172-bb4a3a2a3fb1",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5065",
+    "sequence": 5065,
+    "sequence_gap": 0
+  },
+  {
+    "id": "fc618adc-8587-4e2d-9f39-ede1a387ba8a",
+    "timestamp": "2026-10-24T02:30:28.419Z",
+    "request_id": "c9f14163-4214-4a04-a1f6-f4d9f121f4bf",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5064",
+    "sequence": 5064,
+    "sequence_gap": 0
+  },
+  {
+    "id": "d1611b87-7332-4e0a-b373-ed839ea4e6e0",
+    "timestamp": "2026-10-24T02:30:27.480Z",
+    "request_id": "5bc1b0e3-e6f7-4295-ab71-f9ae279deab3",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  },
+  {
+    "id": "ea991eda-4b8e-49ca-9c3e-a127cd104aca",
+    "timestamp": "2026-10-24T02:30:21.390Z",
+    "request_id": "ffc439f0-3969-4d16-9712-fbf3ded7022e",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5063",
+    "sequence": 5063,
+    "sequence_gap": 0
+  },
+  {
+    "id": "dd978cde-21a5-40cf-b73b-71a33aa3eb81",
+    "timestamp": "2026-10-24T02:30:16.150Z",
+    "request_id": "76d99c8e-8f46-4d62-8748-66762f96b07d",
+    "type": "telemetry.accepted",
+    "device_id": "LEWS-001",
+    "event_id": "LEWS-001-5062",
+    "sequence": 5062,
+    "sequence_gap": 0
+  },
+  {
+    "id": "f0b5b2d9-07b9-4ccb-a779-4c70d0fd8204",
+    "timestamp": "2026-10-24T02:30:15.200Z",
+    "request_id": "ce690bb4-d79b-4bbb-a1af-15ed6ad52da9",
+    "type": "device.heartbeat",
+    "device_id": "LEWS-001",
+    "firmware_version": "3.1.1-supabase-nompu",
+    "buffered_records": 241
+  }
+]

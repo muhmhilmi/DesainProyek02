@@ -11,8 +11,8 @@
 // local store-and-forward queue, retry/backoff, heartbeat.
 // ============================================================
 
-const char* WIFI_SSID = "";
-const char* WIFI_PASSWORD = "GANTI_DENGAN_PASSWORD";
+const char* WIFI_SSID = "SUA";
+const char* WIFI_PASSWORD = "1122334455";
 // Demo on the same Wi-Fi: replace 192.168.1.100 with the computer's LAN IPv4.
 // Internet deployment: use your PUBLIC BACKEND HTTPS URL, never the MongoDB URI.
 const char* API_URL = "http://192.168.1.100:3001/api/telemetry";
