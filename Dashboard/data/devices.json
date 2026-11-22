@@ -1,0 +1,17 @@
+[
+  {
+    "device_id": "LEWS-001",
+    "name": "LEWS-001",
+    "location": "Prototype / lokasi belum ditetapkan",
+    "created_at": "2026-10-24T02:30:15.186Z",
+    "last_seen": "2026-10-24T02:39:12.000Z",
+    "last_received_at": "2026-10-24T02:39:14.076Z",
+    "last_buffered_records": 241,
+    "firmware_version": "3.1.1-supabase-nompu",
+    "ip_address": null,
+    "offline_after_sec": 20,
+    "last_sequence": 5151,
+    "sampling_interval_sec": 1,
+    "last_rssi_dbm": -46
+  }
+]

@@ -1,0 +1,36 @@
+
+=== Decision Tree ===
+              precision    recall  f1-score   support
+
+      normal       0.95      0.89      0.92       160
+     waspada       0.82      0.92      0.87       100
+       siaga       0.99      0.95      0.97        80
+     longsor       0.97      1.00      0.98        60
+
+    accuracy                           0.93       400
+   macro avg       0.93      0.94      0.93       400
+weighted avg       0.93      0.93      0.93       400
+
+=== Random Forest ===
+              precision    recall  f1-score   support
+
+      normal       0.97      0.89      0.93       160
+     waspada       0.84      0.94      0.89       100
+       siaga       0.97      0.95      0.96        80
+     longsor       0.95      1.00      0.98        60
+
+    accuracy                           0.93       400
+   macro avg       0.93      0.95      0.94       400
+weighted avg       0.94      0.93      0.93       400
+
+=== Logistic Regression ===
+              precision    recall  f1-score   support
+
+      normal       0.98      0.88      0.92       160
+     waspada       0.83      0.96      0.89       100
+       siaga       0.98      0.99      0.98        80
+     longsor       0.98      0.98      0.98        60
+
+    accuracy                           0.94       400
+   macro avg       0.94      0.95      0.94       400
+weighted avg       0.94      0.94      0.94       400

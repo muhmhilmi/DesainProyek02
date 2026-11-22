@@ -1,0 +1,11 @@
+STRATA LEWS - RINGKASAN TRAINING
+Dataset            : dataset_longsor.csv (SINTETIS)
+Jumlah baris       : 2000
+Distribusi kelas   : {'normal': 800, 'waspada': 500, 'siaga': 400, 'longsor': 300}
+Model terpilih     : Random Forest (40 pohon)
+F1 makro (uji)     : 0.939
+Recall bahaya      : 0.9929
+Fitur              : soil_moisture_pct, tilt_change_deg, tilt_rate_deg_per_h, vibration_rms_g, vibration_p2p_g
+Feature importance : {'soil_moisture_pct': 0.1568, 'tilt_change_deg': 0.2374, 'tilt_rate_deg_per_h': 0.3663, 'vibration_rms_g': 0.1276, 'vibration_p2p_g': 0.112}
+
+PERHATIAN: angka di atas dari data sintetis hanya membuktikan alur berjalan, bukan akurasi deteksi longsor di lapangan.
