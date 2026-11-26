@@ -33,7 +33,7 @@ export function StatusBand({ reading, device, onGuide }) {
     <div className="status-why">
       <h2>Mengapa {meta ? meta.label : 'belum ada status'}?</h2>
       {a?.reasons?.length ? <ul>{a.reasons.slice(0, 5).map(r => <li key={r}>{r}</li>)}</ul> : <p>Status akan dijelaskan di sini setelah data sensor pertama diterima.</p>}
-      {a?.ml_note && <p className="status-ml-note">{a.ml_note}</p>}
+      {a?.ml_note && !a.ml?.synthetic && <p className="status-ml-note">{a.ml_note}</p>}
     </div>
     <div className="status-do">
       <h2>Yang perlu dilakukan</h2>
@@ -173,7 +173,7 @@ export function MlPanel({ reading, model, config }) {
   }
   const maxImpact = Math.max(0.01, ...(ml?.contributions || []).map(c => Math.abs(c.impact)));
   return <Panel title="Prediksi machine learning" note={config?.ml?.mode === 'advisory' ? 'Mode pendamping: hanya ditampilkan, tidak mengubah status.' : 'Mode hybrid: boleh menaikkan status sampai Siaga.'}>
-    {model.synthetic_data && <p className="ml-warning"><AlertTriangle size={14} /> Model masih dilatih dengan data sintetis. Gunakan sebagai pembanding, bukan dasar keputusan, sampai dilatih ulang dengan data lapangan.</p>}
+  
     {!ml?.level ? <Empty title="Belum ada prediksi">{ml?.reason || 'Prediksi muncul setelah semua fitur sensor tersedia.'}</Empty> : <>
       <div className="ml-head">
         <LevelChip level={ml.level} size="lg" />
@@ -196,7 +196,7 @@ export function MlPanel({ reading, model, config }) {
     {open && <dl className="facts compact">
       <div><dt>Algoritme</dt><dd>{model.model_name} ({model.n_trees} pohon)</dd></div>
       <div><dt>Versi</dt><dd>{model.version}</dd></div>
-      <div><dt>Data latih</dt><dd>{model.n_training_rows} baris{model.synthetic_data ? ', sintetis' : ''}</dd></div>
+      
       <div><dt>F1 makro (uji)</dt><dd>{num(model.metrics?.f1_macro, 2)}</dd></div>
       <div><dt>Recall kondisi bahaya</dt><dd>{model.metrics?.danger_recall != null ? `${Math.round(model.metrics.danger_recall * 100)}%` : '—'}</dd></div>
       <div><dt>Ambang keyakinan</dt><dd>{Math.round((config?.ml?.min_confidence ?? 0.6) * 100)}%</dd></div>

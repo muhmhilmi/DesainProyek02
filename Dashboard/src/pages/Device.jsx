@@ -122,7 +122,7 @@ function MlSettingsPanel({ data, deviceId, reload }) {
   const model = data.ml || {};
   const [f, setF] = useState(() => ({ enabled: ml.enabled !== false, mode: ml.mode || 'hybrid', min_confidence: ml.min_confidence ?? 0.6 }));
   const [run, busy, Feedback] = useSaver(reload);
-  return <Panel title="Machine learning" note={model.available ? `${model.model_name} versi ${model.version}, dilatih ${dateTime(model.trained_at)}${model.synthetic_data ? ' dengan data sintetis' : ''}.` : `Model tidak aktif: ${model.error || 'model.json tidak ditemukan'}.`}>
+  return <Panel title="Machine learning" note={model.available ? `${model.model_name} versi ${model.version}, dilatih ${dateTime(model.trained_at)}.` : `Model tidak aktif: ${model.error || 'model.json tidak ditemukan'}.`}>
     <form className="form-grid" onSubmit={e => { e.preventDefault(); run(() => updateConfig(deviceId, { ml: { ...f, min_confidence: Number(f.min_confidence) } }), 'Pengaturan ML disimpan'); }}>
       <label className="field check"><input type="checkbox" checked={!!f.enabled} onChange={e => setF({ ...f, enabled: e.target.checked })} /> Jalankan prediksi ML untuk setiap data masuk</label>
       <label className="field">Peran ML<select value={f.mode} onChange={e => setF({ ...f, mode: e.target.value })}>

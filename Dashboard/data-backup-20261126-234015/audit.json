@@ -1,0 +1,310 @@
+[
+  {
+    "id": "7008465b-2783-4e99-8f78-e5f0ed7e2e30",
+    "timestamp": "2026-11-24T13:45:29.715Z",
+    "request_id": "57274779-ecd5-41f2-9b7b-95a7f4aca97c",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": 1.23462,
+        "y": -1.95601,
+        "z": -9.30885,
+        "set_at": "2026-11-24T13:45:29.712Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7622"
+      }
+    }
+  },
+  {
+    "id": "b989928b-a867-4df1-a07e-e547c7adb1c3",
+    "timestamp": "2026-11-24T13:45:13.410Z",
+    "request_id": "c65610fc-f45f-41d0-8178-734c00faa622",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -2.54262,
+        "y": -0.87971,
+        "z": -8.86465,
+        "set_at": "2026-11-24T13:45:13.406Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7619"
+      }
+    }
+  },
+  {
+    "id": "203c787b-23e2-4906-ab17-99ce9c68d20a",
+    "timestamp": "2026-11-24T13:39:08.874Z",
+    "request_id": "4cb229e5-f374-4939-a9e0-d25e07de5c17",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -4.70569,
+        "y": -1.0675,
+        "z": -8.20369,
+        "set_at": "2026-11-24T13:39:08.870Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7501"
+      }
+    }
+  },
+  {
+    "id": "5418ca6a-2ae6-4652-ad4b-b04ea8320949",
+    "timestamp": "2026-11-24T13:38:53.024Z",
+    "request_id": "33f6612c-4eda-4407-9718-e9fbcd1c4c33",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -5.05836,
+        "y": -0.96658,
+        "z": -7.89734,
+        "set_at": "2026-11-24T13:38:53.021Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7498"
+      }
+    }
+  },
+  {
+    "id": "e8b8b895-ad89-433b-b43a-9bf116bbedd4",
+    "timestamp": "2026-11-24T13:10:16.489Z",
+    "request_id": "80e976a8-2dfa-4578-b704-0cdeed913566",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -2.43421,
+        "y": -4.68964,
+        "z": -7.94111,
+        "set_at": "2026-11-24T13:10:16.387Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7230"
+      }
+    }
+  },
+  {
+    "id": "0b996b01-07c4-429d-9d36-b0c7a12b6a7c",
+    "timestamp": "2026-11-24T13:05:17.722Z",
+    "request_id": "aa39fcf5-2d8f-4cc5-a163-d22347929931",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -2.79757,
+        "y": -4.74088,
+        "z": -7.79976,
+        "set_at": "2026-11-24T13:05:17.719Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7170"
+      }
+    }
+  },
+  {
+    "id": "b27c70c9-61c6-46fa-a65d-f1e896bcfd8d",
+    "timestamp": "2026-11-24T13:04:12.380Z",
+    "request_id": "0c855284-61a9-49de-9905-2199b0dee873",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -5.637,
+        "y": -0.66192,
+        "z": -7.67131,
+        "set_at": "2026-11-24T13:04:12.377Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7157"
+      }
+    }
+  },
+  {
+    "id": "ef84de59-bf66-41f4-b21f-6ae52c6270cc",
+    "timestamp": "2026-11-24T13:04:09.141Z",
+    "request_id": "d0c4b386-1e85-4104-8277-40e049df342d",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -5.637,
+        "y": -0.66192,
+        "z": -7.67131,
+        "set_at": "2026-11-24T13:04:09.137Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7157"
+      }
+    }
+  },
+  {
+    "id": "3ca458ce-83d0-4154-9a39-ff41b3165e57",
+    "timestamp": "2026-11-24T13:03:05.866Z",
+    "request_id": "7c913d95-bbbf-492e-b068-986c6741bd22",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -0.37136,
+        "y": 0.28735,
+        "z": -9.39205,
+        "set_at": "2026-11-24T13:03:05.863Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7144"
+      }
+    }
+  },
+  {
+    "id": "4a81cb48-6a0d-4895-b904-8b3a9167ba0e",
+    "timestamp": "2026-11-24T13:02:54.512Z",
+    "request_id": "00f7499f-86eb-4d07-b5a7-20c3004d9005",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -4.7285,
+        "y": 2.26341,
+        "z": -7.73109,
+        "set_at": "2026-11-24T13:02:54.508Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7142"
+      }
+    }
+  },
+  {
+    "id": "9b58669d-a36e-4d14-823d-0f3e6b5c9381",
+    "timestamp": "2026-11-24T13:02:49.349Z",
+    "request_id": "3383ed3f-044e-4cc1-8c76-1d0b76b050c7",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -3.50724,
+        "y": 1.8251,
+        "z": -8.66158,
+        "set_at": "2026-11-24T13:02:49.345Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7141"
+      }
+    }
+  },
+  {
+    "id": "23c48d69-e04e-432e-9a61-5d1b96b77917",
+    "timestamp": "2026-11-24T12:15:39.885Z",
+    "request_id": "470f2e11-eaae-4da0-a0f6-b2fc31985525",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -0.66523,
+        "y": 9.76511,
+        "z": 1.58235,
+        "set_at": "2026-11-24T12:15:39.882Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-6561"
+      }
+    }
+  },
+  {
+    "id": "f152ab77-346c-457a-863f-56d0a7319132",
+    "timestamp": "2026-11-24T11:41:45.106Z",
+    "request_id": "e30e6d52-4a8d-4bf7-ac6a-7ad329dcf71f",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -1.66632,
+        "y": 9.59646,
+        "z": 1.81899,
+        "set_at": "2026-11-24T11:41:45.103Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-6159"
+      }
+    }
+  },
+  {
+    "id": "6e30283c-3aa4-41bf-a878-9a293c639b35",
+    "timestamp": "2026-11-24T10:20:44.729Z",
+    "request_id": "661936cd-2d7e-4e27-b7a7-89714decf6f7",
+    "actor": "operator",
+    "action": "baseline.set",
+    "target": {
+      "type": "device",
+      "device_id": "LEWS-001"
+    },
+    "ip": "127.0.0.1",
+    "detail": {
+      "baseline": {
+        "x": -2.44672,
+        "y": 9.3368,
+        "z": 2.28285,
+        "set_at": "2026-11-24T10:20:44.725Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-5367"
+      }
+    }
+  }
+]

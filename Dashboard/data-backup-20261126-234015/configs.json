@@ -1,0 +1,303 @@
+[
+  {
+    "device_id": "LEWS-SIM-FAST",
+    "updated_at": "2026-11-24T07:47:20.218Z",
+    "config": {
+      "sampling_interval_sec": 15,
+      "offline_after_sec": 45,
+      "alert_persistence_samples": 2,
+      "thresholds": {
+        "soil_moisture_pct": {
+          "waspada": 60,
+          "siaga": 75
+        },
+        "tilt_change_deg": {
+          "waspada": 1,
+          "siaga": 2,
+          "longsor": 5
+        },
+        "tilt_rate_deg_per_h": {
+          "waspada": 0.5,
+          "siaga": 1.5
+        },
+        "vibration_rms_g": {
+          "waspada": 0.02,
+          "siaga": 0.05
+        }
+      },
+      "debris": {
+        "distance_cm": 5
+      },
+      "soil_calibration": {
+        "enabled": true,
+        "dry_raw": 3400,
+        "wet_raw": 1300,
+        "source": "default"
+      },
+      "ml": {
+        "enabled": true,
+        "mode": "hybrid",
+        "min_confidence": 0.6
+      },
+      "tilt_baseline": {
+        "x": 0.55983,
+        "y": 0.41987,
+        "z": 9.78165,
+        "set_at": "2026-11-24T07:47:20.000Z",
+        "source": "auto"
+      },
+      "trend_window_min": 30
+    }
+  },
+  {
+    "device_id": "LEWS-SIM-FAST-2",
+    "updated_at": "2026-11-24T07:49:37.484Z",
+    "config": {
+      "sampling_interval_sec": 15,
+      "offline_after_sec": 45,
+      "alert_persistence_samples": 2,
+      "thresholds": {
+        "soil_moisture_pct": {
+          "waspada": 60,
+          "siaga": 75
+        },
+        "tilt_change_deg": {
+          "waspada": 1,
+          "siaga": 2,
+          "longsor": 5
+        },
+        "tilt_rate_deg_per_h": {
+          "waspada": 0.5,
+          "siaga": 1.5
+        },
+        "vibration_rms_g": {
+          "waspada": 0.02,
+          "siaga": 0.05
+        }
+      },
+      "debris": {
+        "distance_cm": 5
+      },
+      "soil_calibration": {
+        "enabled": true,
+        "dry_raw": 3400,
+        "wet_raw": 1300,
+        "source": "default"
+      },
+      "ml": {
+        "enabled": true,
+        "mode": "hybrid",
+        "min_confidence": 0.6
+      },
+      "tilt_baseline": {
+        "x": 0.55959,
+        "y": 0.41969,
+        "z": 9.78167,
+        "set_at": "2026-11-24T07:49:37.000Z",
+        "source": "auto"
+      },
+      "trend_window_min": 30
+    }
+  },
+  {
+    "device_id": "LEWS-SIM-FAST-3",
+    "updated_at": "2026-11-24T07:52:20.358Z",
+    "config": {
+      "sampling_interval_sec": 15,
+      "offline_after_sec": 45,
+      "alert_persistence_samples": 2,
+      "thresholds": {
+        "soil_moisture_pct": {
+          "waspada": 60,
+          "siaga": 75
+        },
+        "tilt_change_deg": {
+          "waspada": 1,
+          "siaga": 2,
+          "longsor": 5
+        },
+        "tilt_rate_deg_per_h": {
+          "waspada": 0.5,
+          "siaga": 1.5
+        },
+        "vibration_rms_g": {
+          "waspada": 0.02,
+          "siaga": 0.05
+        }
+      },
+      "debris": {
+        "distance_cm": 5
+      },
+      "soil_calibration": {
+        "enabled": true,
+        "dry_raw": 3400,
+        "wet_raw": 1300,
+        "source": "default"
+      },
+      "ml": {
+        "enabled": true,
+        "mode": "hybrid",
+        "min_confidence": 0.6
+      },
+      "tilt_baseline": {
+        "x": 0.56019,
+        "y": 0.42014,
+        "z": 9.78162,
+        "set_at": "2026-11-24T07:52:20.000Z",
+        "source": "auto"
+      },
+      "trend_window_min": 30
+    }
+  },
+  {
+    "device_id": "LEWS-SIM-FAST-4",
+    "updated_at": "2026-11-24T07:54:32.343Z",
+    "config": {
+      "sampling_interval_sec": 15,
+      "offline_after_sec": 45,
+      "alert_persistence_samples": 2,
+      "thresholds": {
+        "soil_moisture_pct": {
+          "waspada": 60,
+          "siaga": 75
+        },
+        "tilt_change_deg": {
+          "waspada": 1,
+          "siaga": 2,
+          "longsor": 5
+        },
+        "tilt_rate_deg_per_h": {
+          "waspada": 0.5,
+          "siaga": 1.5
+        },
+        "vibration_rms_g": {
+          "waspada": 0.02,
+          "siaga": 0.05
+        }
+      },
+      "debris": {
+        "distance_cm": 5
+      },
+      "soil_calibration": {
+        "enabled": true,
+        "dry_raw": 3400,
+        "wet_raw": 1300,
+        "source": "default"
+      },
+      "ml": {
+        "enabled": true,
+        "mode": "hybrid",
+        "min_confidence": 0.6
+      },
+      "tilt_baseline": {
+        "x": 0.56137,
+        "y": 0.42103,
+        "z": 9.78151,
+        "set_at": "2026-11-24T07:54:32.000Z",
+        "source": "auto"
+      },
+      "trend_window_min": 30
+    }
+  },
+  {
+    "device_id": "LEWS-SIM-FAST-5",
+    "updated_at": "2026-11-24T09:03:16.763Z",
+    "config": {
+      "sampling_interval_sec": 15,
+      "offline_after_sec": 45,
+      "alert_persistence_samples": 2,
+      "thresholds": {
+        "soil_moisture_pct": {
+          "waspada": 60,
+          "siaga": 75
+        },
+        "tilt_change_deg": {
+          "waspada": 1,
+          "siaga": 2,
+          "longsor": 5
+        },
+        "tilt_rate_deg_per_h": {
+          "waspada": 0.5,
+          "siaga": 1.5
+        },
+        "vibration_rms_g": {
+          "waspada": 0.02,
+          "siaga": 0.05
+        }
+      },
+      "debris": {
+        "distance_cm": 5
+      },
+      "soil_calibration": {
+        "enabled": true,
+        "dry_raw": 3400,
+        "wet_raw": 1300,
+        "source": "default"
+      },
+      "ml": {
+        "enabled": true,
+        "mode": "hybrid",
+        "min_confidence": 0.6
+      },
+      "tilt_baseline": {
+        "x": 0.56174,
+        "y": 0.42131,
+        "z": 9.78148,
+        "set_at": "2026-11-24T09:03:16.000Z",
+        "source": "auto"
+      },
+      "trend_window_min": 30
+    }
+  },
+  {
+    "device_id": "LEWS-001",
+    "updated_at": "2026-11-24T13:45:29.712Z",
+    "config": {
+      "sampling_interval_sec": 15,
+      "offline_after_sec": 45,
+      "alert_persistence_samples": 2,
+      "thresholds": {
+        "soil_moisture_pct": {
+          "waspada": 60,
+          "siaga": 75
+        },
+        "tilt_change_deg": {
+          "waspada": 1,
+          "siaga": 2,
+          "longsor": 5
+        },
+        "tilt_rate_deg_per_h": {
+          "waspada": 0.5,
+          "siaga": 1.5
+        },
+        "vibration_rms_g": {
+          "waspada": 0.02,
+          "siaga": 0.05
+        }
+      },
+      "debris": {
+        "distance_cm": 5
+      },
+      "soil_calibration": {
+        "enabled": true,
+        "dry_raw": 3400,
+        "wet_raw": 1300,
+        "source": "default"
+      },
+      "ml": {
+        "enabled": true,
+        "mode": "hybrid",
+        "min_confidence": 0.6
+      },
+      "tilt_baseline": {
+        "x": 1.23462,
+        "y": -1.95601,
+        "z": -9.30885,
+        "set_at": "2026-11-24T13:45:29.712Z",
+        "source": "operator",
+        "from_reading": "LEWS-001-7622"
+      },
+      "trend_window_min": 30
+    }
+  }
+]
