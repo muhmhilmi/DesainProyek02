@@ -31,16 +31,17 @@ async function rest(table, { method = 'GET', query = {}, body, prefer } = {}) {
 
 export async function initStorage({ rootDir }) {
   dataDir = path.join(rootDir, 'data');
+  const localOnly = process.env.STRATA_STORAGE === 'json-local';
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (supabaseUrl && serviceKey) {
+  if (!localOnly && supabaseUrl && serviceKey) {
     supabaseConfig = { url: supabaseUrl.replace(/\/$/, ''), key: serviceKey };
     await rest('strata_devices', { query: { select: 'device_id', limit: '1' } });
     mode = 'supabase-postgres';
     console.log('[storage] Supabase PostgreSQL connected');
     return mode;
   }
-  if (process.env.MONGODB_URI) {
+  if (!localOnly && process.env.MONGODB_URI) {
     throw new Error('Versi storage ini menggunakan Supabase. Hapus MONGODB_URI dan isi SUPABASE_URL serta SUPABASE_SERVICE_ROLE_KEY.');
   }
   await fs.mkdir(dataDir, { recursive: true });
@@ -48,7 +49,7 @@ export async function initStorage({ rootDir }) {
     try { await fs.access(filePath(name)); } catch { await writeAtomic(filePath(name), []); }
   }
   mode = 'json-local';
-  console.warn('[storage] Supabase credentials not found; using local JSON development storage.');
+  console.log(localOnly ? '[storage] Local JSON selected' : '[storage] Supabase credentials unavailable; using local JSON');
   return mode;
 }
 
@@ -139,6 +140,20 @@ export async function listReadingsSince(deviceId, cutoffIso, limit = 5000) {
   if (supabaseConfig) { const rows = await rest('strata_readings', { query: { select: 'data', device_id: `eq.${deviceId}`, timestamp: `gte.${cutoffIso}`, order: 'timestamp.desc', limit: String(limit) } }); return (rows || []).map(unwrap).reverse(); }
   return (await readFile('readings')).filter(r => r.device_id === deviceId && new Date(r.timestamp).getTime() >= new Date(cutoffIso).getTime()).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).slice(-limit);
 }
+export async function getLatestLiveReading(deviceId) {
+  if (supabaseConfig) {
+    const rows = await rest('strata_readings', { query: {
+      select: 'data', device_id: 'eq.' + deviceId,
+      data: 'not.cs.{"backfill":true}', order: 'timestamp.desc', limit: '1',
+    } });
+    return unwrap(rows?.[0]);
+  }
+  return (await readFile('readings')).reduce((latest, reading) => (
+    reading.device_id === deviceId && !reading.backfill
+      && (!latest || Date.parse(reading.timestamp) >= Date.parse(latest.timestamp)) ? reading : latest
+  ), null);
+}
+
 export async function listReadings(deviceId, limit = 200) {
   if (supabaseConfig) { const rows = await rest('strata_readings', { query: { select: 'data', device_id: `eq.${deviceId}`, order: 'timestamp.desc', limit: String(limit) } }); return (rows || []).map(unwrap); }
   return (await readFile('readings')).filter(r => r.device_id === deviceId).slice(-limit).reverse();

@@ -60,6 +60,21 @@ npm run dev               # terminal 2, dashboard di http://localhost:5173
 
 Tidak ada perubahan skema Supabase: field baru tersimpan di kolom JSONB `data`. Data lama (versi risk index angka) tetap terbaca; statusnya ditampilkan sebagai "Menunggu" karena belum punya penilaian 4 level.
 
+### Uji respons dan jalur lokal
+
+1. Untuk pengujian tanpa WAN, jalankan API di laptop yang terhubung ke LAN ESP32. Setel
+   STRATA_STORAGE=json-local di .env sebelum memulai API. Mode ini memakai file data lokal.
+   Saat Supabase dipilih, telemetri yang dinilai, histori dan peringatan tetap bergantung pada Supabase.
+2. Sketsa 4.2 mengirim pembacaan langsung setiap 500 ms ke POST /api/telemetry/preview.
+   Dashboard menampilkannya di panel **Pembacaan langsung**. Data ini tidak masuk histori atau ML.
+   Telemetri yang dinilai, peringatan dan backfill memakai jalur yang sudah ada.
+3. Jalankan `node scripts/simulate.mjs --preview --device LEWS-SIM-FAST` dari Dashboard untuk uji tanpa ESP32.
+   Pilih LEWS-SIM-FAST di dashboard. Untuk uji fisik, rekam perubahan sensor dan tampilan dashboard
+   dengan kamera yang sama. Catat waktu perubahan, waktu tampilan, dan event_id pada uji perangkat lunak.
+   Usia sampel dan waktu proses API di panel adalah dua bagian dari latensi total.
+4. Uji putus WAN dengan LAN tetap aktif. Lalu uji putus Wi-Fi ESP32 dan sambungkan kembali.
+   Periksa pembacaan menjadi kedaluwarsa, histori dipulihkan, dan status live tetap konsisten.
+
 ### Mencoba tanpa alat (simulator)
 
 ```bash
@@ -71,7 +86,7 @@ npm run smoke-test                                 # uji otomatis API (menulis d
 
 Gunakan device ID khusus simulasi agar tidak tercampur dengan data alat asli.
 
-## Firmware ESP32 (`firmware_esp32_telemetry.ino`, versi 4.1.0)
+## Firmware ESP32 (`firmware_esp32_telemetry.ino`, versi 4.2.0)
 
 Isi `WIFI_SSID`, `WIFI_PASSWORD`, `BACKEND_HOST` (IPv4 komputer server), dan `DEVICE_API_KEY` (= `LEWS_API_KEY`). Firmware menggunakan interval telemetry 5 detik; event debris tetap dikirim segera. Perubahan utama:
 - MPU dibaca 20 Hz; payload membawa rata-rata akselerasi jendela + `vibration_rms_g`, `vibration_p2p_g`, `window_samples`.
@@ -92,8 +107,10 @@ Buka **Perangkat & kalibrasi** di dashboard:
 
 ## Melatih ulang ML dengan data lapangan
 
-1. Dashboard → **Data sensor** → *Unduh data latih ML*. Kolom `label` otomatis berisi `longsor` bila kotak debris terisi; baris lain diisi petugas (`normal`/`waspada`/`siaga`/`longsor`) berdasarkan pengamatan lapangan, bukan dari status sistem.
-2. Di folder ML: `python train_model.py --data data_lapangan.csv --export ../DesainProyek02-main/server/ml/model.json`
+1. Dashboard → **Data sensor** → *Unduh data latih ML*. Isi label dan run_id berdasarkan log eksperimen.
+2. Pisahkan seluruh run untuk latih dan validasi. Dari MachineLearning, jalankan
+   `python train_model.py --data train.csv --validation validation.csv --export candidate-model.json`.
+   Setelah meninjau hasil validasi, salin candidate-model.json ke Dashboard/server/ml/model.json.
 3. Dashboard → Perangkat & kalibrasi → *Muat ulang model* (tanpa restart server, tanpa flash ulang ESP32).
 
 ## Endpoint baru

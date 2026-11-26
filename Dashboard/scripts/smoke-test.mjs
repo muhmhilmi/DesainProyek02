@@ -82,19 +82,21 @@ const beforeBackfillDevices = await req('/api/devices');
 const beforeBackfillDevice = beforeBackfillDevices.body.find(item => item.device_id === backfillDevice);
 const backfill = await req('/api/telemetry/backfill', {
   method: 'POST',
-  body: JSON.stringify({ device_id: backfillDevice, event_id: `${backfillDevice}-3`, sequence: 3, timestamp: new Date(Date.now() - 3600000).toISOString(), accel_x_mps2: 0.2, accel_y_mps2: 0.1, accel_z_mps2: 9.7 }),
+  body: JSON.stringify({ device_id: backfillDevice, event_id: `${backfillDevice}-3`, sequence: 3, timestamp: new Date(Date.now() + 10000).toISOString(), accel_x_mps2: 0.2, accel_y_mps2: 0.1, accel_z_mps2: 9.7 }),
 });
 assert(backfill.status === 201 && backfill.body.backfill === true, 'historical backfill out-of-order ditolak');
 const afterBackfill = await req(`/api/dashboard?device_id=${encodeURIComponent(backfillDevice)}&hours=24`);
 const afterBackfillDevices = await req('/api/devices');
 const afterBackfillDevice = afterBackfillDevices.body.find(item => item.device_id === backfillDevice);
 assert(afterBackfill.body.latest.sequence === 10, 'backfill menimpa latest telemetry');
+assert(afterBackfill.body.readings.some(r => r.sequence === 3 && r.backfill), 'backfill hilang dari histori');
 assert(afterBackfillDevice.last_sequence === 10, 'backfill mengubah last_sequence live');
 assert(afterBackfillDevice.last_seen === beforeBackfillDevice.last_seen, 'backfill mengubah last_seen live');
 
 // Verify that a persistent SSE stream receives the next accepted sample without polling.
 const streamDevice = `SSE-${Date.now()}`;
 const controller = new AbortController();
+const streamTimeout = setTimeout(() => controller.abort(), 5000);
 const streamResponse = await fetch(`${base}/api/stream?device_id=${encodeURIComponent(streamDevice)}`, { signal: controller.signal });
 assert(streamResponse.ok && streamResponse.headers.get('content-type')?.includes('text/event-stream'), 'SSE stream tidak tersedia');
 const reader = streamResponse.body.getReader();
@@ -103,6 +105,20 @@ let buffer = '';
 const first = await reader.read();
 buffer += decoder.decode(first.value || new Uint8Array(), { stream: true });
 assert(buffer.includes('event: connected'), 'SSE connected frame tidak diterima');
+const preview = await req('/api/telemetry/preview', {
+  method: 'POST',
+  body: JSON.stringify({ device_id: streamDevice, event_id: streamDevice + '-preview', soil_moisture_raw: 2100, sample_age_ms: 25 }),
+});
+assert(preview.status === 202, 'preview ditolak');
+while (!buffer.includes('event: sensor-preview')) {
+  const chunk = await reader.read();
+  if (chunk.done) break;
+  buffer += decoder.decode(chunk.value, { stream: true });
+}
+assert(buffer.includes(streamDevice + '-preview') && buffer.includes('"sample_age_ms":25'), 'preview tidak dipush ke SSE');
+const previewDashboard = await req('/api/dashboard?device_id=' + encodeURIComponent(streamDevice));
+assert(previewDashboard.body.latest === null && previewDashboard.body.telemetryCount === 0, 'preview masuk histori');
+
 const pushed = req('/api/telemetry', {
   method: 'POST',
   body: JSON.stringify({ device_id: streamDevice, event_id: `${streamDevice}-1`, sequence: 1, timestamp: new Date().toISOString(), accel_x_mps2: 0.1, accel_y_mps2: 0.1, accel_z_mps2: 9.8 }),
@@ -116,6 +132,7 @@ const framePromise = (async () => {
   return buffer;
 })();
 const [, frame] = await Promise.all([pushed, framePromise]);
+clearTimeout(streamTimeout);
 controller.abort();
 assert(frame.includes('event: telemetry') && frame.includes(streamDevice), 'reading tidak dipush ke SSE stream');
 

@@ -15,8 +15,8 @@ ESP32 ──► Node API: hitung fitur ──► server/ml.mjs membaca model.jso
 | `soil_moisture_pct` | Kelembapan tanah terkalibrasi | % |
 | `tilt_change_deg` | Perubahan kemiringan terhadap posisi pemasangan | derajat |
 | `tilt_rate_deg_per_h` | Laju perubahan kemiringan (30 menit) | derajat/jam |
-| `vibration_rms_g` | RMS getaran per jendela 15 dtk | g |
-| `vibration_p2p_g` | Peak-to-peak getaran per jendela 15 dtk | g |
+| `vibration_rms_g` | RMS getaran per jendela 5 dtk | g |
+| `vibration_p2p_g` | Peak-to-peak getaran per jendela 5 dtk | g |
 | `label` | `normal` / `waspada` / `siaga` / `longsor` (atau 0–3) | |
 
 Sensor HC-SR04 (kotak debris) **tidak** dijadikan fitur karena ia mendeteksi longsor yang sudah terjadi. Data itu dipakai sebagai **label** "longsor" yang nyata saat mengumpulkan data lapangan.
@@ -26,16 +26,20 @@ Sensor HC-SR04 (kotak debris) **tidak** dijadikan fitur karena ia mendeteksi lon
 ```bash
 python -m venv .venv && .venv\Scripts\activate      # Windows
 pip install -r requirements.txt
-python train_model.py --export ../DesainProyek02-main/server/ml/model.json
+python train_model.py
 ```
 
 Tanpa `--data`, script memakai/membuat `dataset_longsor.csv` (2.000 baris **sintetis**). Untuk data lapangan:
 
 ```bash
-python train_model.py --data data_lapangan.csv --export ../DesainProyek02-main/server/ml/model.json
+python train_model.py --data train.csv --validation validation.csv --export candidate-model.json
 ```
 
-CSV data lapangan bisa diunduh dari dashboard (Data sensor → *Unduh data latih ML*), lalu kolom `label` diisi petugas.
+Unduh CSV dari **Data sensor → Unduh data latih ML**. Gunakan satu run_id untuk seluruh
+pembacaan dalam satu eksperimen. Isi label berdasarkan log observasi, lalu pisahkan run utuh ke
+train.csv dan validation.csv. Data latih perlu minimal dua run per kelas dan data validasi perlu
+mencakup kelas yang sama. Tinjau hasil dan salin candidate-model.json ke Dashboard/server/ml/model.json
+untuk memuat model di backend.
 
 ## Yang dilakukan script
 
@@ -43,7 +47,10 @@ CSV data lapangan bisa diunduh dari dashboard (Data sensor → *Unduh data latih
 2. Membandingkan Decision Tree, Random Forest, dan Logistic Regression (pembanding) dengan hold-out 20% dan 5-fold CV.
 3. Memilih model pohon dengan **recall kondisi bahaya** (siaga/longsor tidak terlewat) tertinggi, lalu F1 makro.
 4. Melatih ulang model terpilih pada 100% data dan mengekspor `model.json`.
-5. Menyimpan confusion matrix, laporan klasifikasi, ringkasan, dan `results/js_parity_vectors.json` (vektor uji untuk memastikan inferensi JavaScript identik dengan scikit-learn).
+5. Menyimpan confusion matrix, laporan klasifikasi, ringkasan, dan vektor uji inferensi JavaScript.
+
+Untuk data eksperimen, pemilihan model memakai F1 makro validasi silang berdasarkan run_id.
+CSV validasi hanya dipakai untuk evaluasi dan tidak masuk model yang diekspor.
 
 ## Hasil run saat ini (data sintetis)
 

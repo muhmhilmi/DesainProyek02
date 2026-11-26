@@ -8,7 +8,7 @@ import {
   initStorage, closeStorage, getStorageMode,
   getDevice, listDevices, upsertDeviceFromTelemetry, touchDeviceHeartbeat, updateDeviceMeta,
   getDeviceConfig, saveDeviceConfig, findReadingByEventId,
-  insertReading, listReadingsSince, listReadings, appendEvent, listEvents,
+  insertReading, listReadingsSince, listReadings, getLatestLiveReading, appendEvent, listEvents,
   appendAudit, listAudit, findAlertByRule, saveAlert, deleteAlert, insertAlert,
   listAlerts, updateAlertState,
 } from './storage.mjs';
@@ -184,7 +184,7 @@ async function enrich(reading, config, requestIdValue) {
   }
   // Kemiringan relatif terhadap baseline pemasangan
   reading.tilt_deg = absoluteTilt(ax, ay, az);
-  if (reading.tilt_deg != null && !config.tilt_baseline) {
+  if (!reading.backfill && reading.tilt_deg != null && !config.tilt_baseline) {
     config.tilt_baseline = { x: ax, y: ay, z: az, set_at: reading.timestamp, source: 'auto' };
     await storeConfig(reading.device_id, config);
     await appendEventRecord('baseline.auto_set', reading.device_id, { tilt_deg: reading.tilt_deg }, requestIdValue);
@@ -196,7 +196,8 @@ async function enrich(reading, config, requestIdValue) {
   const windowMin = Number(config.trend_window_min || 30);
   const since = new Date(new Date(reading.timestamp).getTime() - windowMin * 60000).toISOString();
   const recent = (await listReadingsSince(reading.device_id, since, 400))
-    .filter(r => r.tilt_baseline_set_at === reading.tilt_baseline_set_at && finite(r.tilt_change_deg));
+    .filter(r => Date.parse(r.timestamp) <= Date.parse(reading.timestamp)
+      && r.tilt_baseline_set_at === reading.tilt_baseline_set_at && finite(r.tilt_change_deg));
   const points = [...recent, reading].filter(r => finite(r.tilt_change_deg)).map(r => ({ t: new Date(r.timestamp).getTime(), v: r.tilt_change_deg }));
   reading.tilt_rate_deg_per_h = tiltRate(points);
 
@@ -347,7 +348,8 @@ async function handle(req, res) {
     res.writeHead(204, { ...securityHeaders(), ...CORS_HEADERS });
     return res.end();
   }
-  const rate = rateLimit(req);
+  const previewRequest = req.method === 'POST' && url.pathname === '/api/telemetry/preview';
+  const rate = previewRequest ? rateLimit(req, 300, 'preview') : rateLimit(req);
   if (!rate.allowed) return send(res, 429, { error: 'rate limit exceeded', request_id: rid }, { 'Retry-After': String(rate.resetInSec) });
 
   try {
@@ -370,6 +372,23 @@ async function handle(req, res) {
     if (req.method === 'GET' && p === '/api/stream') {
       return registerStream(req, res, url.searchParams.get('device_id') || 'LEWS-001', rid);
     }
+    if (previewRequest) {
+      const payload = await parseBody(req);
+      if (!deviceAuth(req, payload.device_id)) return send(res, 401, { error: 'device authentication gagal', request_id: rid });
+      const reading = normalize(payload);
+      if (reading.device_id === '*' || reading.event_id.length > 160) throw badRequest('ID preview tidak valid');
+      const preview = {
+        device_id: reading.device_id, event_id: reading.event_id,
+        soil_moisture_raw: reading.soil_moisture_raw, distance_cm: reading.distance_cm,
+        debris_detected: reading.debris_detected,
+        tilt_deg: reading.mpu_valid ? absoluteTilt(reading.accel_x_mps2, reading.accel_y_mps2, reading.accel_z_mps2) : null,
+        sample_age_ms: Number.isInteger(payload.sample_age_ms) && payload.sample_age_ms >= 0
+          ? payload.sample_age_ms : null,
+        server_latency_ms: Date.now() - requestStartedAt,
+      };
+      broadcast(reading.device_id, 'sensor-preview', { type: 'sensor-preview', preview });
+      return send(res, 202, { accepted: true, event_id: preview.event_id });
+    }
     if (req.method === 'POST' && p === '/api/telemetry/backfill') {
       const payload = await parseBody(req);
       if (!deviceAuth(req, payload.device_id)) return send(res, 401, { error: 'device authentication gagal', request_id: rid });
@@ -377,8 +396,8 @@ async function handle(req, res) {
       const duplicate = await findReadingByEventId(reading.event_id);
       if (duplicate) return send(res, 200, { accepted: true, duplicate: true, backfill: true, event_id: reading.event_id, request_id: rid });
       const config = await getConfig(reading.device_id);
-      await enrich(reading, config, rid);
       reading.backfill = true;
+      await enrich(reading, config, rid);
       reading.sequence_gap_before = 0;
       reading.data_quality.sequence_gap = false;
       reading.ingest_latency_ms = Math.max(0, Date.now() - requestStartedAt);
@@ -419,7 +438,9 @@ async function handle(req, res) {
       await evaluateAlerts(reading, config, rid);
       await appendEventRecord('telemetry.accepted', reading.device_id, { event_id: reading.event_id, sequence: reading.sequence, sequence_gap: sequenceGap, level: reading.level }, rid);
       // Emit live telemetry only after persistence, device state and alerts are consistent.
-      broadcast(reading.device_id, 'telemetry', { type: 'telemetry', reading, server_time: nowIso() });
+      broadcast(reading.device_id, 'telemetry', {
+        type: 'telemetry', reading, server_time: nowIso(), server_latency_ms: Date.now() - requestStartedAt,
+      });
       return send(res, 201, {
         accepted: true, event_id: reading.event_id, sequence: reading.sequence, timestamp: reading.timestamp,
         level: reading.level, summary: reading.assessment.summary, ml_level: reading.assessment.ml?.level ?? null,
@@ -477,11 +498,10 @@ async function handle(req, res) {
       const deviceId = url.searchParams.get('device_id') || 'LEWS-001';
       const hours = clamp(Number(url.searchParams.get('hours') || 24), 1, 168);
       const cutoff = new Date(Date.now() - hours * 3600e3).toISOString();
-      const [readings, device, alerts, events, audit, config] = await Promise.all([
+      const [readings, device, alerts, events, audit, config, latest] = await Promise.all([
         listReadingsSince(deviceId, cutoff, 5000), getDevice(deviceId), listAlerts(deviceId, false, 100),
-        listEvents(deviceId, 100), listAudit(deviceId, 100), getConfig(deviceId),
+        listEvents(deviceId, 100), listAudit(deviceId, 100), getConfig(deviceId), getLatestLiveReading(deviceId),
       ]);
-      const latest = readings.at(-1) || null;
       const avgLatency = readings.length ? Math.round(readings.reduce((sum, row) => sum + (Number(row.ingest_latency_ms) || 0), 0) / readings.length) : null;
       return send(res, 200, {
         device: device ? { ...device, status: deviceStatus(device) } : null,

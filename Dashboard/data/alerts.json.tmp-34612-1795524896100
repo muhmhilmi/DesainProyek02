@@ -1,0 +1,232 @@
+[
+  {
+    "id": "029cc01f-4b01-4938-b8df-5a6f4251d236",
+    "device_id": "LEWS-001",
+    "rule_code": "STATUS_WASPADA",
+    "severity": "waspada",
+    "state": "active",
+    "created_at": "2026-11-24T11:37:38.000Z",
+    "last_seen": "2026-11-24T11:53:38.000Z",
+    "count": 73,
+    "message": "Waspada: Kemiringan bertambah 0,50°/jam (≥ 0,5°/jam): lereng sedang bergerak perlahan.",
+    "level": "waspada",
+    "reasons": [
+      "Kemiringan bertambah 0,50°/jam (≥ 0,5°/jam): lereng sedang bergerak perlahan."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-001-6302"
+  },
+  {
+    "id": "5df3b2e3-9d10-407b-87cf-061807e26409",
+    "device_id": "LEWS-001",
+    "rule_code": "STATUS_SIAGA",
+    "severity": "siaga",
+    "state": "active",
+    "created_at": "2026-11-24T11:34:48.000Z",
+    "last_seen": "2026-11-24T12:17:34.000Z",
+    "count": 211,
+    "message": "Siaga: Kemiringan berubah 6,15° (≥ 5°): pergerakan massa tanah besar.",
+    "level": "siaga",
+    "reasons": [
+      "Kemiringan berubah 6,15° (≥ 5°): pergerakan massa tanah besar.",
+      "Pergerakan besar belum dikonfirmasi indikator lain atau kotak debris; status ditahan di Siaga."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-001-6585"
+  },
+  {
+    "id": "6e9249e2-97a8-4400-b81e-5fad2888c7f9",
+    "device_id": "LEWS-001",
+    "rule_code": "STATUS_LONGSOR",
+    "severity": "longsor",
+    "state": "active",
+    "created_at": "2026-11-24T11:18:26.601Z",
+    "last_seen": "2026-11-24T12:54:54.000Z",
+    "count": 778,
+    "message": "Longsor: Kemiringan berubah 34,18° (≥ 5°): pergerakan massa tanah besar.",
+    "level": "longsor",
+    "reasons": [
+      "Kemiringan berubah 34,18° (≥ 5°): pergerakan massa tanah besar.",
+      "Kemiringan bertambah cepat, 50,09°/jam (≥ 1,5°/jam): pergerakan aktif yang dapat berkembang menjadi longsor.",
+      "Pergerakan besar terjadi bersamaan dengan indikator kritis lain."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-001-7046"
+  },
+  {
+    "id": "6996ebdc-1f76-4336-a4c4-a097503f205e",
+    "device_id": "LEWS-SIM-FAST-5",
+    "rule_code": "STATUS_LONGSOR",
+    "severity": "longsor",
+    "state": "active",
+    "created_at": "2026-11-24T09:03:47.000Z",
+    "last_seen": "2026-11-24T09:03:48.000Z",
+    "count": 2,
+    "message": "Longsor: Material longsoran terdeteksi di kotak hilir (jarak 3,1 cm ≤ 5 cm): longsor telah terjadi.",
+    "level": "longsor",
+    "reasons": [
+      "Material longsoran terdeteksi di kotak hilir (jarak 3,1 cm ≤ 5 cm): longsor telah terjadi."
+    ],
+    "source": "debris",
+    "reading_id": "LEWS-SIM-FAST-5-1795511058"
+  },
+  {
+    "id": "d2a525e0-7af0-427a-bf47-d7a9ae4af421",
+    "device_id": "LEWS-SIM-FAST-5",
+    "rule_code": "STATUS_SIAGA",
+    "severity": "siaga",
+    "state": "active",
+    "created_at": "2026-11-24T09:03:42.000Z",
+    "last_seen": "2026-11-24T09:03:42.000Z",
+    "count": 2,
+    "message": "Siaga: Kelembapan tanah 80% melewati ambang siaga (75%): tanah mendekati jenuh sehingga daya ikat tanah melemah.",
+    "level": "siaga",
+    "reasons": [
+      "Kelembapan tanah 80% melewati ambang siaga (75%): tanah mendekati jenuh sehingga daya ikat tanah melemah.",
+      "Kemiringan berubah 1,97° (≥ 1°): ada pergerakan kecil pada lereng.",
+      "Getaran tanah 0,041 g melewati ambang waspada (0,02 g)."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-SIM-FAST-5-1795511046"
+  },
+  {
+    "id": "9f654444-1955-4276-8409-73082fcfc763",
+    "device_id": "LEWS-SIM-FAST-4",
+    "rule_code": "STATUS_LONGSOR",
+    "severity": "longsor",
+    "state": "active",
+    "created_at": "2026-11-24T07:55:03.000Z",
+    "last_seen": "2026-11-24T07:55:04.000Z",
+    "count": 2,
+    "message": "Longsor: Material longsoran terdeteksi di kotak hilir (jarak 3,2 cm ≤ 5 cm): longsor telah terjadi.",
+    "level": "longsor",
+    "reasons": [
+      "Material longsoran terdeteksi di kotak hilir (jarak 3,2 cm ≤ 5 cm): longsor telah terjadi."
+    ],
+    "source": "debris",
+    "reading_id": "LEWS-SIM-FAST-4-1795506934"
+  },
+  {
+    "id": "b8f71671-eb8d-4eac-bc62-72fb988b529b",
+    "device_id": "LEWS-SIM-FAST-4",
+    "rule_code": "STATUS_SIAGA",
+    "severity": "siaga",
+    "state": "active",
+    "created_at": "2026-11-24T07:54:57.000Z",
+    "last_seen": "2026-11-24T07:54:57.000Z",
+    "count": 2,
+    "message": "Siaga: Kelembapan tanah 81% melewati ambang siaga (75%): tanah mendekati jenuh sehingga daya ikat tanah melemah.",
+    "level": "siaga",
+    "reasons": [
+      "Kelembapan tanah 81% melewati ambang siaga (75%): tanah mendekati jenuh sehingga daya ikat tanah melemah.",
+      "Kemiringan berubah 1,99° (≥ 1°): ada pergerakan kecil pada lereng.",
+      "Getaran tanah 0,037 g melewati ambang waspada (0,02 g)."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-SIM-FAST-4-1795506922"
+  },
+  {
+    "id": "1a71e565-caeb-42cf-9a86-39ae4da2a7ce",
+    "device_id": "LEWS-SIM-FAST-3",
+    "rule_code": "STATUS_LONGSOR",
+    "severity": "longsor",
+    "state": "active",
+    "created_at": "2026-11-24T07:52:51.000Z",
+    "last_seen": "2026-11-24T07:52:52.000Z",
+    "count": 2,
+    "message": "Longsor: Material longsoran terdeteksi di kotak hilir (jarak 3,2 cm ≤ 5 cm): longsor telah terjadi.",
+    "level": "longsor",
+    "reasons": [
+      "Material longsoran terdeteksi di kotak hilir (jarak 3,2 cm ≤ 5 cm): longsor telah terjadi."
+    ],
+    "source": "debris",
+    "reading_id": "LEWS-SIM-FAST-3-1795506802"
+  },
+  {
+    "id": "7cb72050-95a4-4d4c-a4a4-71bc3f567fb6",
+    "device_id": "LEWS-SIM-FAST-3",
+    "rule_code": "STATUS_WASPADA",
+    "severity": "waspada",
+    "state": "active",
+    "created_at": "2026-11-24T07:52:40.000Z",
+    "last_seen": "2026-11-24T07:52:40.000Z",
+    "count": 2,
+    "message": "Waspada: Kelembapan tanah 75% melewati ambang waspada (60%): tanah mulai jenuh air.",
+    "level": "waspada",
+    "reasons": [
+      "Kelembapan tanah 75% melewati ambang waspada (60%): tanah mulai jenuh air."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-SIM-FAST-3-1795506780"
+  },
+  {
+    "id": "17213b4a-dabd-4d3a-9095-548691373933",
+    "device_id": "LEWS-SIM-FAST-2",
+    "rule_code": "STATUS_LONGSOR",
+    "severity": "longsor",
+    "state": "active",
+    "created_at": "2026-11-24T07:50:08.000Z",
+    "last_seen": "2026-11-24T07:50:09.000Z",
+    "count": 2,
+    "message": "Longsor: Material longsoran terdeteksi di kotak hilir (jarak 3,3 cm ≤ 5 cm): longsor telah terjadi.",
+    "level": "longsor",
+    "reasons": [
+      "Material longsoran terdeteksi di kotak hilir (jarak 3,3 cm ≤ 5 cm): longsor telah terjadi."
+    ],
+    "source": "debris",
+    "reading_id": "LEWS-SIM-FAST-2-1795506639"
+  },
+  {
+    "id": "92f7bb82-8d40-4e64-b01f-5a6f5cd5fc95",
+    "device_id": "LEWS-SIM-FAST-2",
+    "rule_code": "STATUS_SIAGA",
+    "severity": "siaga",
+    "state": "active",
+    "created_at": "2026-11-24T07:50:02.000Z",
+    "last_seen": "2026-11-24T07:50:02.000Z",
+    "count": 2,
+    "message": "Siaga: Kelembapan tanah 80% melewati ambang siaga (75%): tanah mendekati jenuh sehingga daya ikat tanah melemah.",
+    "level": "siaga",
+    "reasons": [
+      "Kelembapan tanah 80% melewati ambang siaga (75%): tanah mendekati jenuh sehingga daya ikat tanah melemah.",
+      "Kemiringan berubah 2,00° (≥ 1°): ada pergerakan kecil pada lereng.",
+      "Getaran tanah 0,035 g melewati ambang waspada (0,02 g)."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-SIM-FAST-2-1795506627"
+  },
+  {
+    "id": "62d2dac6-cb80-4d58-9909-cc3ae63b8c66",
+    "device_id": "LEWS-SIM-FAST",
+    "rule_code": "STATUS_LONGSOR",
+    "severity": "longsor",
+    "state": "active",
+    "created_at": "2026-11-24T07:47:50.000Z",
+    "last_seen": "2026-11-24T07:47:51.000Z",
+    "count": 2,
+    "message": "Longsor: Material longsoran terdeteksi di kotak hilir (jarak 3,5 cm ≤ 5 cm): longsor telah terjadi.",
+    "level": "longsor",
+    "reasons": [
+      "Material longsoran terdeteksi di kotak hilir (jarak 3,5 cm ≤ 5 cm): longsor telah terjadi."
+    ],
+    "source": "debris",
+    "reading_id": "LEWS-SIM-FAST-1795506502"
+  },
+  {
+    "id": "5b0ad533-0d0c-47e0-a4ac-d7e12ddad95a",
+    "device_id": "LEWS-SIM-FAST",
+    "rule_code": "STATUS_WASPADA",
+    "severity": "waspada",
+    "state": "active",
+    "created_at": "2026-11-24T07:47:40.000Z",
+    "last_seen": "2026-11-24T07:47:40.000Z",
+    "count": 2,
+    "message": "Waspada: Kelembapan tanah 73% melewati ambang waspada (60%): tanah mulai jenuh air.",
+    "level": "waspada",
+    "reasons": [
+      "Kelembapan tanah 73% melewati ambang waspada (60%): tanah mulai jenuh air."
+    ],
+    "source": "rule",
+    "reading_id": "LEWS-SIM-FAST-1795506480"
+  }
+]

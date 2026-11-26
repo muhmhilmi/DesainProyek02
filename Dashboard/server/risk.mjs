@@ -225,7 +225,9 @@ export function buildAssessment(features, config, ml) {
     const top = (ml.contributions || []).filter(c => c.impact > 0).slice(0, 2).map(c => c.label.toLowerCase());
     const basis = top.length ? `, terutama dipengaruhi ${top.join(' dan ')}` : '';
     mlNote = `Model ML memprediksi ${LEVELS[ml.level].label} (keyakinan ${pct(ml.confidence)})${basis}.`;
-    if (mlUsable && config.ml?.mode === 'hybrid' && source !== 'debris') {
+    if (ml.synthetic) {
+      mlNote += ' Model sintetis hanya ditampilkan sebagai pendamping.';
+    } else if (mlUsable && config.ml?.mode === 'hybrid' && source !== 'debris') {
       // ML boleh menaikkan status paling tinggi ke Siaga; Longsor butuh konfirmasi fisik/aturan.
       const mlCapped = ml.level === 'longsor' ? 'siaga' : ml.level;
       if (levelIndex(mlCapped) > levelIndex(level)) {

@@ -14,8 +14,8 @@ export function clientKey(req) {
   return req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown';
 }
 
-export function rateLimit(req, limit = MAX_REQUESTS) {
-  const key = clientKey(req);
+export function rateLimit(req, limit = MAX_REQUESTS, scope = "api") {
+  const key = scope + ":" + clientKey(req);
   const now = Date.now();
   let bucket = buckets.get(key);
   if (!bucket || now - bucket.started >= WINDOW_MS) bucket = { started: now, count: 0 };

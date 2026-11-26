@@ -13,8 +13,8 @@ function applyPacket(data, packet, range) {
     const readings = [...(data.readings || []), incoming]
       .filter(r => new Date(ts(r)).getTime() >= cutoff)
       .sort(byTime).slice(-5000);
-    const latest = readings.at(-1) || data.latest;
-    const isNewest = latest?.event_id === incoming.event_id;
+    const isNewest = !data.latest || byTime(incoming, data.latest) >= 0;
+    const latest = isNewest ? incoming : data.latest;
     return {
       ...data, readings, latest, telemetryCount: readings.length,
       device: data.device ? {

@@ -34,6 +34,7 @@
 #include <Preferences.h>
 #include <time.h>
 #include <math.h>
+#include <esp_random.h>
 
 // ----------------------- NETWORK CONFIG -----------------------
 static const char* WIFI_SSID = "NAMA_WIFI";
@@ -46,6 +47,7 @@ static const uint16_t BACKEND_PORT = 3001;
 // These are retained from the previously supplied firmware.
 // Verify they exactly match the routes in your backend.
 static const char* TELEMETRY_PATH = "/api/telemetry";
+static const char* PREVIEW_PATH = "/api/telemetry/preview";
 static const char* BACKFILL_PATH = "/api/telemetry/backfill";
 static const char* HEARTBEAT_PATH = "/api/heartbeat";
 
@@ -54,7 +56,7 @@ static const char* HEARTBEAT_PATH = "/api/heartbeat";
 static const char* DEVICE_API_KEY = "SAMA_DENGAN_LEWS_API_KEY_DI_ENV";
 
 static const char* DEVICE_ID = "LEWS-001";
-static const char* FIRMWARE_VERSION = "4.1.0-realtime-dual-lane";
+static const char* FIRMWARE_VERSION = "4.2.0-sensor-preview";
 
 // -------------------------- PINOUT -----------------------------
 static const uint8_t TRIG_PIN = 19;
@@ -69,6 +71,8 @@ static const uint8_t SCL_PIN = 4;
 static const uint32_t MPU_INTERVAL_MS = 50;     // 20 Hz untuk fitur getaran
 static const uint32_t LOCAL_INTERVAL_MS = 500;   // soil, HC-SR04, LED, buzzer
 static const uint32_t TELEMETRY_INTERVAL_MS = 5000;
+static const uint32_t PREVIEW_INTERVAL_MS = 500;
+static const uint32_t PREVIEW_HTTP_TIMEOUT_MS = 350;
 static const uint32_t WIFI_RETRY_MS = 7000;
 static const uint32_t QUEUE_FLUSH_INTERVAL_MS = 5000;
 static const uint32_t HEARTBEAT_INTERVAL_MS = 15000;
@@ -122,6 +126,7 @@ struct Snapshot {
   float gx, gy, gz;      // degrees/s
   float temperatureC;
   uint32_t sampledAtMs;
+  uint32_t localSampledAtMs;
 };
 
 // Statistik satu window telemetry (Welford, double agar presisi getaran kecil terjaga).
@@ -341,7 +346,10 @@ void sensorTask(void* parameter) {
     s.mpuValid = mpuOk;
 
     bool localDue = (tick % (LOCAL_INTERVAL_MS / MPU_INTERVAL_MS)) == 0;
-    if (localDue) updateLocalSensors(s);
+    if (localDue) {
+      updateLocalSensors(s);
+      s.localSampledAtMs = millis();
+    }
     s.sampledAtMs = millis();
 
     portENTER_CRITICAL(&snapshotMux);
@@ -490,6 +498,7 @@ bool postJson(const String& url, const String& payload,
 
   HTTPClient http;
   http.setTimeout(timeoutMs);
+  if (timeoutMs == PREVIEW_HTTP_TIMEOUT_MS) http.setConnectTimeout(timeoutMs);
   http.setReuse(false);
 
   if (!http.begin(url)) {
@@ -549,6 +558,40 @@ void sendHeartbeat() {
   bool ok = postJson(endpoint(HEARTBEAT_PATH), body, code, response);
   Serial.printf("[HEARTBEAT] %s | HTTP=%d | body=%s\n",
                 ok ? "SUCCESS" : "FAILED", code, response.c_str());
+}
+
+// The preview is best-effort. Only the assessed telemetry uses LittleFS.
+void previewTask(void* parameter) {
+  uint32_t previewSequence = 0;
+  const String idPrefix = String(DEVICE_ID) + "-preview-" + String(esp_random(), HEX) + "-";
+  const String url = endpoint(PREVIEW_PATH);
+  TickType_t lastWake = xTaskGetTickCount();
+  for (;;) {
+    if (WiFi.status() == WL_CONNECTED) {
+      const Snapshot s = getSnapshot();
+      if (s.localSampledAtMs != 0) {
+        String body;
+        body.reserve(320);
+        body = "{\"device_id\":\"" + String(DEVICE_ID) + "\",\"event_id\":\""
+          + idPrefix + String(++previewSequence) + "\",\"soil_moisture_raw\":" + String(s.soilRaw);
+        if (s.distanceCm >= 0) body += ",\"distance_cm\":" + String(s.distanceCm, 2);
+        body += ",\"debris_detected\":";
+        body += s.debrisConfirmed ? "true" : "false";
+        if (s.mpuValid) {
+          body += ",\"accel_x_mps2\":" + String(s.ax, 5);
+          body += ",\"accel_y_mps2\":" + String(s.ay, 5);
+          body += ",\"accel_z_mps2\":" + String(s.az, 5);
+        }
+        body += ",\"sample_age_ms\":" + String(millis() - s.localSampledAtMs) + "}";
+        int code;
+        String response;
+        postJson(url, body, code, response, PREVIEW_HTTP_TIMEOUT_MS);
+      }
+    }
+    // Skip a missed slot after a slow request to avoid a burst of old previews.
+    if (xTaskGetTickCount() - lastWake >= pdMS_TO_TICKS(PREVIEW_INTERVAL_MS)) lastWake = xTaskGetTickCount();
+    vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(PREVIEW_INTERVAL_MS));
+  }
 }
 
 // ------------------------ TELEMETRY -----------------------------
@@ -745,6 +788,9 @@ void setup() {
     while (true) delay(1000);
   }
 
+  if (xTaskCreate(previewTask, "LEWS_Preview", 5120, nullptr, 1, nullptr) != pdPASS) {
+    Serial.println("[BOOT] preview task unavailable");
+  }
   Serial.printf("[BOOT] DEVICE=%s | FW=%s\n", DEVICE_ID, FIRMWARE_VERSION);
   Serial.printf("[BOOT] mpu=%lu ms | local=%lu ms | telemetry=%lu ms\n",
                 (unsigned long)MPU_INTERVAL_MS, (unsigned long)LOCAL_INTERVAL_MS,

@@ -23,12 +23,12 @@ export default function DataPage({ data, deviceId }) {
     ['timestamp', 'device_id', 'sequence', 'status', 'dasar_penilaian', 'prediksi_ml', 'keyakinan_ml', ...FEATURES, 'soil_moisture_raw', 'distance_cm', 'debris_detected', 'tilt_deg', 'wifi_rssi_dbm', 'ringkasan'],
     ...readings.map(r => [ts(r), r.device_id, r.sequence, levelOf(r), r.assessment?.source, r.assessment?.ml?.level, r.assessment?.ml?.confidence, ...FEATURES.map(f => r[f]), r.soil_moisture_raw, r.distance_cm, r.debris_detected, r.tilt_deg, r.wifi_rssi_dbm, r.assessment?.summary]),
   ]);
-  // Data latih: kolom fitur persis seperti train_model.py. Label hanya diisi
-  // otomatis bila kotak debris terisi (bukti fisik); sisanya diisi petugas
-  // berdasarkan pengamatan lapangan, bukan dari prediksi sistem.
+  // Isi label dan run_id dari log eksperimen setelah ekspor.
   const exportTraining = () => download(`STRATA-${deviceId}-data-latih-${stamp}.csv`, [
-    [...FEATURES, 'label', 'timestamp', 'device_id', 'status_sistem', 'debris_detected'],
-    ...readings.filter(r => FEATURES.every(f => typeof r[f] === 'number')).map(r => [...FEATURES.map(f => r[f]), r.debris_detected ? 'longsor' : '', ts(r), r.device_id, levelOf(r), r.debris_detected]),
+    [...FEATURES, 'label', 'run_id', 'timestamp', 'device_id', 'event_id', 'sequence', 'status_sistem', 'debris_detected'],
+    ...readings.filter(r => FEATURES.every(f => Number.isFinite(r[f]))).map(r => [
+      ...FEATURES.map(f => r[f]), '', '', ts(r), r.device_id, r.event_id, r.sequence, levelOf(r), r.debris_detected,
+    ]),
   ]);
 
   return <div className="page">
@@ -39,7 +39,7 @@ export default function DataPage({ data, deviceId }) {
         <button className="primary" onClick={exportAll} disabled={!readings.length}><Download size={15} /> Unduh semua data</button>
       </div>
     </header>
-    <Panel title={`${rows.length} pembacaan`} note="Data latih ML berisi kolom label kosong untuk diisi petugas (normal, waspada, siaga, longsor) sesuai kondisi lapangan." action={<div className="seg">
+    <Panel title={`${rows.length} pembacaan`} note="Isi label dari pengamatan dan run_id dari log eksperimen. Gunakan ID yang sama untuk semua pembacaan dalam satu pengujian." action={<div className="seg">
       <button className={filter === 'all' ? 'on' : ''} onClick={() => setFilter('all')}>Semua</button>
       {LEVEL_KEYS.map(k => <button key={k} className={filter === k ? 'on' : ''} onClick={() => setFilter(k)}>{LEVELS[k].label}</button>)}
     </div>}>

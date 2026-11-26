@@ -3,6 +3,7 @@
 //
 //   node scripts/simulate.mjs                      # skenario lengkap normal -> longsor
 //   node scripts/simulate.mjs --scenario siaga     # satu skenario saja
+//   node scripts/simulate.mjs --preview --device LEWS-SIM-FAST
 //   node scripts/simulate.mjs --live               # kirim real-time tiap 5 detik
 //   node scripts/simulate.mjs --device LEWS-SIM-02 --scenario waspada
 //
@@ -27,7 +28,8 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, arg, i, all) 
 const base = process.env.API_BASE || 'http://localhost:3001';
 const deviceId = String(args.device || 'LEWS-SIM-01');
 const scenario = String(args.scenario || 'full');
-const live = args.live === true;
+const preview = args.preview === true;
+const live = args.live === true || preview;
 // Mode backfill memakai jarak 60 dtk agar laju kemiringan realistis; mode live 5 dtk seperti firmware.
 const INTERVAL_SEC = Number(args.interval || (live ? 5 : 60));
 const G = 9.80665;
@@ -94,10 +96,20 @@ for (let i = 0; i < samples.length; i++) {
     vibration_rms_g: Number(rms.toFixed(5)), vibration_p2p_g: Number((rms * jitter(4, 0.4)).toFixed(5)),
     window_samples: 300, sensor_temp_c: jitter(27, 0.5), wifi_rssi_dbm: Math.round(jitter(-58, 4)), buffered_records: 0,
   };
+  if (preview) {
+    const res = await fetch(base + '/api/telemetry/preview', {
+      method: 'POST', headers, body: JSON.stringify({ ...body, event_id: body.event_id + '-preview', sample_age_ms: 0 }),
+    });
+    if (!res.ok) throw new Error('Preview HTTP ' + res.status + ': ' + await res.text());
+    if (i % 10 !== 0 && !(s.debris && !samples[i - 1]?.debris)) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      continue;
+    }
+  }
   const res = await fetch(`${base}/api/telemetry`, { method: 'POST', headers, body: JSON.stringify(body) });
   const out = await res.json().catch(() => ({}));
   if (!res.ok) { console.error(`#${i + 1} HTTP ${res.status}`, out); process.exit(1); }
   console.log(`#${String(i + 1).padStart(2)} soil=${s.soil.toFixed(0).padStart(3)}% tilt=${s.tilt.toFixed(2)}° vib=${rms.toFixed(3)}g debris=${s.debris ? 'YA ' : 'tdk'} -> ${String(out.level).toUpperCase().padEnd(8)} (ML: ${out.ml_level ?? '-'})`);
-  if (live) await new Promise(r => setTimeout(r, INTERVAL_SEC * 1000));
+  if (live) await new Promise(r => setTimeout(r, preview ? 500 : INTERVAL_SEC * 1000));
 }
 console.log(`Selesai. Buka dashboard dan pilih node ${deviceId}.`);

@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { Activity, AlertTriangle, Clock3, RadioTower, ShieldCheck, Waves, ArrowUpRight, Gauge, Database } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { subscribe } from '../api';
+import { Activity, AlertTriangle, Clock3, RadioTower, ShieldCheck, Waves, ArrowUpRight, Database } from 'lucide-react';
 import { StatusBand, DataNotes, SensorStrip, SignalChart, LevelTimeline, MlPanel } from '../components/status';
-import { Panel, Empty } from '../components/ui';
+import { Panel } from '../components/ui';
 import { AlertList } from './Alerts';
-import { ago, levelOf, LEVELS, ts } from '../lib/strata';
+import { ago, levelOf, LEVELS } from '../lib/strata';
 
 function MetricCard({ icon: Icon, label, value, detail, tone = 'neutral' }) {
   return <article className={`cc-metric tone-${tone}`}>
@@ -11,6 +12,32 @@ function MetricCard({ icon: Icon, label, value, detail, tone = 'neutral' }) {
     <strong>{value}</strong>
     <small>{detail}</small>
   </article>;
+}
+
+function SensorTelemetry({ deviceId, clockNow, reading, config, metric, onPick }) {
+  const [last, setLast] = useState(null);
+  useEffect(() => {
+    if (!deviceId) return undefined;
+    return subscribe(deviceId, ({ preview }) => {
+      if (preview?.device_id === deviceId) setLast({ ...preview, arrivedAt: Date.now() });
+    }, undefined, { preview: true });
+  }, [deviceId]);
+
+  const current = last?.device_id === deviceId ? last : null;
+  const preview = current && clockNow - current.arrivedAt <= 2500 ? current : null;
+  const timing = preview && [preview.sample_age_ms, preview.server_latency_ms]
+    .map(value => value == null ? '—' : `${value} ms`).join(' / ');
+
+  return <>
+    <SensorStrip reading={reading} config={config} picked={metric} onPick={onPick} preview={preview} />
+    <div className="sensor-preview-meta">
+      <span role="status" className={preview ? 'sensor-preview-online' : ''}>
+        <RadioTower size={13} aria-hidden="true" />
+        {preview ? 'Pembacaan langsung aktif' : current ? 'Pembacaan langsung terputus' : 'Menunggu pembacaan langsung'}
+      </span>
+      {timing && <span>Usia sampel saat dikirim / proses API <b>{timing}</b></span>}
+    </div>
+  </>;
 }
 
 export default function Overview({ data, stream, lastTelemetryAt, clockNow, range, setRange, onGuide, onSelectAlert, goAlerts }) {
@@ -23,10 +50,10 @@ export default function Overview({ data, stream, lastTelemetryAt, clockNow, rang
   const telemetryStamp = lastTelemetryAt || (latest?.received_at && !latest.backfill ? new Date(latest.received_at) : null);
   const freshness = telemetryStamp ? ago(telemetryStamp) : 'Belum ada telemetry';
   const streamConnected = stream === 'connected';
-  const telemetryAgeSec = telemetryStamp ? Math.max(0, Math.floor(((clockNow || Date.now()) - telemetryStamp.getTime()) / 1000)) : null;
+  const telemetryAgeSec = telemetryStamp ? Math.max(0, Math.floor((clockNow - telemetryStamp.getTime()) / 1000)) : null;
   const telemetryFresh = telemetryAgeSec != null && telemetryAgeSec <= 45;
   const latestStamp = latest?.timestamp || latest?.recorded_at;
-  const sampleCount = useMemo(() => readings.length, [readings]);
+  const sampleCount = readings.length;
   const nodeName = data?.device?.name && data.device.name !== data.device.device_id ? data.device.name : data?.device?.device_id;
   if (!data) return null;
 
@@ -55,8 +82,9 @@ export default function Overview({ data, stream, lastTelemetryAt, clockNow, rang
     <StatusBand reading={latest} device={data.device} onGuide={onGuide} />
     <DataNotes warnings={latest?.assessment?.warnings} />
 
-    <div className="section-label section-label-spaced"><span>02</span><div><b>Sensor telemetry</b><small>Nilai pembacaan terakhir dan kondisi indikator</small></div></div>
-    {latest ? <SensorStrip reading={latest} config={data.config} picked={metric} onPick={setMetric} /> : <Panel><Empty title="Belum ada telemetry">Nyalakan ESP32 dan pastikan konfigurasi jaringan serta backend sudah benar. Pembacaan akan muncul setelah node mengirim data.</Empty></Panel>}
+    <div className="section-label section-label-spaced"><span>02</span><div><b>Sensor telemetry</b><small>Hasil penilaian terakhir dan pembacaan langsung</small></div></div>
+    <SensorTelemetry key={data.device?.device_id} deviceId={data.device?.device_id} clockNow={clockNow}
+      reading={latest} config={data.config} metric={metric} onPick={setMetric} />
 
     <div className="cc-toolbar">
       <div><h2>Telemetry explorer</h2><p>Analisis perubahan indikator berdasarkan rentang waktu.</p></div>

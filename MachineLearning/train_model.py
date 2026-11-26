@@ -51,7 +51,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
@@ -131,6 +131,8 @@ def generate_synthetic_dataset(path: Path, n_per_class=(800, 500, 400, 300)) -> 
 
 
 def load_dataset(path: Path, regenerate: bool) -> tuple[pd.DataFrame, bool]:
+    if not path.is_file() and path.resolve() != DEFAULT_DATASET.resolve():
+        raise FileNotFoundError(f"CSV tidak ditemukan: {path}")
     if regenerate or not path.exists():
         print(f"[INFO] Membuat dataset SINTETIS -> {path.name}")
         return generate_synthetic_dataset(path), True
@@ -154,7 +156,10 @@ def clean_labels(df: pd.DataFrame) -> pd.DataFrame:
     unknown = sorted(set(labels.dropna()) - set(CLASSES))
     if unknown:
         raise ValueError(f"Label tidak dikenal: {unknown}. Gunakan {CLASSES}.")
-    df = df.assign(**{TARGET: labels}).dropna(subset=FEATURES + [TARGET])
+    df = df.assign(**{TARGET: labels})
+    df[FEATURES] = df[FEATURES].apply(pd.to_numeric, errors="raise")
+    if not np.isfinite(df[FEATURES].to_numpy()).all():
+        raise ValueError("Fitur kosong atau tidak valid. Hapus pembacaan tersebut sebelum training.")
     return df
 
 
@@ -230,15 +235,35 @@ def save_confusion_matrix(y_true, y_pred, title: str, out: Path) -> None:
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+def run_ids(df: pd.DataFrame, path: Path) -> pd.Series:
+    if "run_id" not in df:
+        raise ValueError(f"Kolom run_id wajib diisi: {path}")
+    ids = df["run_id"].fillna("").astype(str).str.strip()
+    if ids.eq("").any():
+        raise ValueError(f"Ada run_id kosong: {path}")
+    return ids
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATASET, help="CSV dataset (default: dataset sintetis)")
-    parser.add_argument("--regenerate", action="store_true", help="Bangkitkan ulang dataset sintetis")
+    parser.add_argument("--validation", type=Path, help="CSV validasi dari run yang terpisah")
+    parser.add_argument("--regenerate", action="store_true", help="Bangkitkan ulang dataset sintetis bawaan")
     parser.add_argument("--export", type=Path, action="append", default=None,
                         help="Lokasi model.json (boleh diulang). Default: ./model.json")
     args = parser.parse_args()
 
-    RESULTS_DIR.mkdir(exist_ok=True)
+    if args.regenerate and args.data.resolve() != DEFAULT_DATASET.resolve():
+        parser.error("--regenerate hanya untuk dataset sintetis bawaan.")
+    if args.data.resolve() != DEFAULT_DATASET.resolve() and args.validation is None:
+        parser.error("Data eksperimen perlu --validation dari run yang terpisah.")
+    if args.validation is not None and args.data.resolve() == DEFAULT_DATASET.resolve():
+        parser.error("Gunakan --data dengan CSV eksperimen saat memakai --validation.")
+    if not args.data.is_file() and args.data.resolve() != DEFAULT_DATASET.resolve():
+        parser.error(f"CSV tidak ditemukan: {args.data}")
+    if args.validation is not None and not args.validation.is_file():
+        parser.error(f"CSV validasi tidak ditemukan: {args.validation}")
+
     df, synthetic = load_dataset(args.data, args.regenerate)
     df = clean_labels(df)
     present = [c for c in CLASSES if (df[TARGET] == c).any()]
@@ -248,8 +273,35 @@ def main() -> None:
 
     X = df[FEATURES].astype(float).values
     y = df[TARGET].values
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=RANDOM_STATE, stratify=y)
+    if synthetic:
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=0.2, random_state=RANDOM_STATE, stratify=y)
+        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+        evaluated_on = "20% data sintetis (model akhir dilatih ulang pada 100%)"
+    else:
+        validation = clean_labels(pd.read_csv(args.validation))
+        train_groups = run_ids(df, args.data)
+        test_groups = run_ids(validation, args.validation)
+        if set(train_groups) & set(test_groups):
+            raise ValueError("run_id yang sama muncul di data latih dan validasi.")
+        if "event_id" in df and "event_id" in validation:
+            if set(df.event_id.dropna()) & set(validation.event_id.dropna()):
+                raise ValueError("Pembacaan yang sama muncul di data latih dan validasi.")
+        if set(validation[TARGET]) != set(present):
+            raise ValueError("Data latih dan validasi harus mencakup kelas yang sama.")
+        folds = min(5, int(df.assign(run=train_groups).groupby(TARGET).run.nunique().min()))
+        if folds < 2:
+            raise ValueError("Kumpulkan minimal dua run latih berbeda per kelas untuk validasi silang.")
+        X_train, y_train = X, y
+        X_test = validation[FEATURES].to_numpy(dtype=float)
+        y_test = validation[TARGET].to_numpy()
+        group_cv = StratifiedGroupKFold(n_splits=folds, shuffle=True, random_state=RANDOM_STATE)
+        cv = list(group_cv.split(X_train, y_train, groups=train_groups))
+        if any(set(y_train[train]) != set(present) for train, _ in cv):
+            raise ValueError("Run latih belum cukup merata untuk validasi silang. Tambah run per kelas.")
+        evaluated_on = f"{test_groups.nunique()} run validasi terpisah ({len(validation)} pembacaan)"
+
+    RESULTS_DIR.mkdir(exist_ok=True)
 
     candidates = {
         "Decision Tree": DecisionTreeClassifier(max_depth=6, min_samples_leaf=4,
@@ -262,7 +314,6 @@ def main() -> None:
     exportable = {"Decision Tree", "Random Forest"}
 
     rows, reports, trained = [], [], {}
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
     for name, model in candidates.items():
         cv_f1 = cross_val_score(model, X_train, y_train, cv=cv, scoring="f1_macro")
         model.fit(X_train, y_train)
@@ -296,17 +347,18 @@ def main() -> None:
     # Pilih model pohon: utamakan recall bahaya, lalu F1 makro.
     tree_rows = bench[bench["Exportable"]].copy()
     tree_rows["rank_key"] = list(zip(tree_rows["Danger_recall"].fillna(0).round(3), tree_rows["F1_macro"].round(4)))
-    best_name = tree_rows.sort_values("rank_key", ascending=False).iloc[0]["Model"]
+    rank_column = "rank_key" if synthetic else "CV_F1_macro_mean"
+    best_name = tree_rows.sort_values(rank_column, ascending=False).iloc[0]["Model"]
     best = trained[best_name]
     best_row = bench[bench["Model"] == best_name].iloc[0]
     print(f"\n[INFO] Model terpilih untuk backend: {best_name}")
 
-    # Latih ulang pada seluruh data agar model akhir memakai semua sampel.
-    final_model = type(best)(**best.get_params())
-    final_model.fit(X, y)
+    final_model = best
+    if synthetic:
+        final_model = type(best)(**best.get_params()).fit(X, y)
 
     metrics = {
-        "evaluated_on": "hold-out 20% (model akhir dilatih ulang pada 100% data)",
+        "evaluated_on": evaluated_on,
         "accuracy": round(float(best_row["Accuracy"]), 4),
         "f1_macro": round(float(best_row["F1_macro"]), 4),
         "cv_f1_macro_mean": round(float(best_row["CV_F1_macro_mean"]), 4),
@@ -339,6 +391,7 @@ def main() -> None:
         f"Jumlah baris       : {len(df)}",
         f"Distribusi kelas   : {payload['class_counts']}",
         f"Model terpilih     : {best_name} ({len(payload['trees'])} pohon)",
+        f"Evaluasi           : {evaluated_on}",
         f"F1 makro (uji)     : {metrics['f1_macro']}",
         f"Recall bahaya      : {metrics['danger_recall']}",
         f"Fitur              : {', '.join(FEATURES)}",

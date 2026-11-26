@@ -415,6 +415,12 @@ body { background: #F3F5F9; color: #14243D; font-family: Inter, 'Segoe UI', syst
 .sensor-value small { font-size: 11px; }
 .sensor-level { font-size: 10px; }
 .sensor-sub { font-size: 9px; }
+.sensor-live-value { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line-2); color: #52677C; font-size: 10px; }
+.sensor-live-value b { color: #08708F; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sensor-preview-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-top: -5px; padding-inline: 2px; color: #52677C; font-size: 10px; }
+.sensor-preview-meta span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; }
+.sensor-preview-meta b { font-variant-numeric: tabular-nums; }
+.sensor-preview-meta .sensor-preview-online { color: #08708F; }
 .gauge { height: 5px; }
 .cc-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 7px; }
 .cc-toolbar h2 { font-size: 14px; color: #263B58; font-weight: 750; }

@@ -17,6 +17,7 @@ export function StatusBand({ reading, device, onGuide }) {
   const c = colorFor(level);
   const offline = device?.status?.online === false && device?.status?.state !== 'never_connected';
   const meta = level ? LEVELS[level] : null;
+  const assessedAt = a?.evaluated_at || reading?.received_at || ts(reading);
   return <section className="status-band" style={{ '--lv': c.solid, '--lv-ink': c.ink, '--lv-tint': c.tint, '--lv-line': c.line }}>
     <StrataScale level={level} onClick={onGuide} />
     <div className="status-main">
@@ -24,7 +25,7 @@ export function StatusBand({ reading, device, onGuide }) {
       <h1 className="status-word">{meta ? meta.label : 'Menunggu'}</h1>
       <p className="status-short">{meta ? meta.short : 'Belum ada pembacaan sensor yang dapat dinilai.'}</p>
       <dl className="status-meta">
-        <div><dt>Diperbarui</dt><dd>{reading ? `${clock(ts(reading))}, ${ago(ts(reading))}` : '—'}</dd></div>
+        <div><dt>Terakhir dinilai</dt><dd>{assessedAt ? <time dateTime={assessedAt}>{dateTime(assessedAt)}</time> : '—'}</dd></div>
         <div><dt>Dasar penilaian</dt><dd>{a ? SOURCE_TEXT[a.source] || '—' : '—'}</dd></div>
       </dl>
       {offline && <p className="status-offline"><AlertTriangle size={15} /> Perangkat offline sejak {ago(device.last_seen)}. Status di atas adalah kondisi terakhir yang diketahui.</p>}
@@ -61,7 +62,23 @@ function Gauge({ value, thresholds, max }) {
   </div>;
 }
 
-export function SensorStrip({ reading, config, onPick, picked }) {
+const LIVE_FIELDS = {
+  soil_moisture_pct: { label: 'ADC langsung', field: 'soil_moisture_raw', digits: 0 },
+  tilt_change_deg: { label: 'Sudut sesaat', field: 'tilt_deg', digits: 1, unit: '°', title: 'Sudut sesaat dari horizontal' },
+  debris: { label: 'Jarak sesaat', field: 'distance_cm', digits: 1, unit: ' cm' },
+};
+
+function LiveSensorValue({ metric, preview }) {
+  const spec = LIVE_FIELDS[metric];
+  if (!spec) return null;
+  const value = preview?.[spec.field];
+  return <span className="sensor-live-value" title={spec.title}>
+    <span>{spec.label}</span>
+    <b>{Number.isFinite(value) ? `${num(value, spec.digits)}${spec.unit || ''}` : '—'}</b>
+  </span>;
+}
+
+export function SensorStrip({ reading, config, onPick, picked, preview }) {
   const factors = Object.fromEntries((reading?.assessment?.factors || []).map(f => [f.key, f]));
   const debris = factors.debris;
   return <section className="sensor-strip" aria-label="Pembacaan sensor terakhir">
@@ -74,13 +91,15 @@ export function SensorStrip({ reading, config, onPick, picked }) {
         <span className="sensor-value">{num(value, m.digits)}<small>{m.unit}</small></span>
         <Gauge value={value} thresholds={config?.thresholds?.[key]} max={key === 'soil_moisture_pct' ? 100 : null} />
         <span className="sensor-level" style={{ color: colorFor(lv).ink }}>{lv ? LEVELS[lv].label : 'Tidak ada data'}</span>
+        <LiveSensorValue metric={key} preview={preview} />
       </button>;
     })}
     <div className={`sensor sensor-debris ${debris?.level === 'longsor' ? 'hit' : ''}`}>
       <span className="sensor-label">Kotak debris hilir</span>
       <span className="sensor-value">{debris?.level === 'longsor' ? 'Terisi' : debris?.level === 'normal' ? 'Kosong' : '—'}</span>
-      <span className="sensor-sub">{reading?.distance_cm != null ? `Jarak ${num(reading.distance_cm, 1)} cm, ambang ≤ ${num(config?.debris?.distance_cm, 0)} cm` : 'Ultrasonik tidak mengirim jarak'}</span>
+      <span className="sensor-sub">{reading?.distance_cm != null ? `Jarak dinilai ${num(reading.distance_cm, 1)} cm · ambang ≤ ${num(config?.debris?.distance_cm, 0)} cm` : 'Jarak belum tersedia'}</span>
       <span className="sensor-level" style={{ color: colorFor(debris?.level).ink }}>{debris?.level === 'longsor' ? 'Longsor terkonfirmasi' : debris?.level === 'normal' ? 'Belum ada material turun' : 'Tidak ada data'}</span>
+      <LiveSensorValue metric="debris" preview={preview} />
     </div>
   </section>;
 }

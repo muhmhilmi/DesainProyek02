@@ -52,9 +52,9 @@ export const reloadModel = () => operatorRequest('/api/ml/reload', 'POST', {});
 /**
  * Server-Sent Events. deviceId '*' = semua node (dipakai daftar node di sidebar).
  */
-export const subscribe = (deviceId, onPacket, onStatus) => {
+export const subscribe = (deviceId, onPacket, onStatus, { preview = false } = {}) => {
   const stream = new EventSource(`${API_BASE}/api/stream?device_id=${encodeURIComponent(deviceId)}`);
-  const types = ['telemetry', 'alert', 'event'];
+  const types = preview ? ['sensor-preview'] : ['telemetry', 'alert', 'event'];
   const handlers = types.map(type => {
     const handler = event => {
       try { onPacket({ type, ...JSON.parse(event.data) }); } catch { /* frame tidak lengkap */ }
